@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kiến thức lớp 6 – Học mà chơi, chơi mà học</title>
+<meta name="description" content="Các bài học tương tác lớp 6: Tin học, Địa lí và Khoa học về vũ trụ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF8EC; --ink:#1D1B33; --muted:#5B5570; --line:#EADFCB;
+  --sun:#FFC83D; --blue:#2F5BD3;
+  --display:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;
+  --body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+header.hero{background:var(--ink);color:var(--bg);padding:64px 24px 72px;position:relative;overflow:hidden}
+.hero .bits{position:absolute;inset:auto 0 18px 0;font-family:monospace;font-size:16px;letter-spacing:6px;color:#3a3760;white-space:nowrap;overflow:hidden;user-select:none}
+.wrap{max-width:1080px;margin:0 auto;position:relative}
+.tag{display:inline-block;background:var(--sun);color:var(--ink);font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;letter-spacing:.5px}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,7vw,76px);line-height:1.05;margin:18px 0 14px;letter-spacing:-1px}
+.hero h1 span{color:var(--sun)}
+.hero p{margin:0;max-width:640px;font-size:clamp(17px,2.2vw,21px);color:#DCD7EA}
+
+main{padding:48px 24px 72px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px}
+.card{display:flex;flex-direction:column;background:#fff;border:2px solid var(--line);border-radius:28px;overflow:hidden;text-decoration:none;transition:transform .18s,box-shadow .18s,border-color .18s}
+.card:hover,.card:focus-visible{transform:translateY(-6px);box-shadow:0 18px 40px rgba(29,27,51,.14);border-color:var(--c)}
+.thumb{height:170px;display:grid;place-items:center;background:var(--bgc);position:relative;overflow:hidden}
+.thumb .big{font-size:76px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.thumb .sub{position:absolute;left:16px;bottom:12px;font-family:monospace;font-weight:700;font-size:14px;letter-spacing:3px;opacity:.55;color:#fff}
+.body{padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px;flex:1}
+.subject{align-self:flex-start;font-size:13px;font-weight:800;letter-spacing:.5px;color:#fff;background:var(--c);padding:4px 12px;border-radius:999px}
+.body h2{margin:0;font-family:var(--display);font-size:26px;line-height:1.2}
+.body p{margin:0;color:var(--muted);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.chips span{font-size:13px;font-weight:600;background:#F1EEF7;border-radius:999px;padding:3px 10px}
+.go{margin-top:auto;padding-top:10px;font-weight:800;color:var(--c)}
+.go::after{content:" →";transition:margin-left .18s}
+.card:hover .go::after{margin-left:6px}
+
+.c-tin{--c:#2F5BD3;--bgc:linear-gradient(135deg,#1D1B33,#2F5BD3)}
+.c-dia{--c:#1b8f6a;--bgc:linear-gradient(135deg,#050817,#1b5f9e 60%,#1b8f6a)}
+.c-vt{--c:#7a4bd6;--bgc:linear-gradient(135deg,#060a1c,#2a3566 60%,#7a4bd6)}
+
+.note{margin-top:40px;background:var(--sun);border-radius:24px;padding:24px 28px;display:flex;gap:16px;align-items:center}
+.note b{font-family:var(--display);font-size:22px}
+.note span{font-size:16px}
+footer{padding:28px 24px 40px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="bits" aria-hidden="true">01001011 01001001 01001110 01001000 00100000 01010100 01001000 01010101 01000011 00100000 01001100 01001111 01010000 00100000 00110110</div>
+  <div class="wrap">
+    <span class="tag">LỚP 6</span>
+    <h1>Kiến thức lớp 6<br><span>học mà chơi</span></h1>
+    <p>Những bài học tương tác: bật tắt bóng đèn để hiểu số nhị phân, xoay Trái Đất 3D để tìm kinh tuyến, vĩ tuyến và bay qua các tầng của vũ trụ.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="grid">
+      <a class="card c-tin" href="tin-hoc-bit-byte/">
+        <div class="thumb"><span class="big" aria-hidden="true">💡</span><span class="sub" aria-hidden="true">01000001</span></div>
+        <div class="body">
+          <span class="subject">TIN HỌC 6</span>
+          <h2>Bit, Byte, hệ nhị phân &amp; dung lượng ảnh</h2>
+          <p>Máy tính hiểu mọi thứ chỉ bằng 0 và 1. Tự tay bật tắt 8 bóng đèn để đổi số nhị phân ra số thập phân.</p>
+          <div class="chips"><span>Bit</span><span>Byte</span><span>Nhị phân</span><span>Pixel</span></div>
+          <div class="go">Vào học</div>
+        </div>
+      </a>
+
+      <a class="card c-dia" href="dia-ly-kinh-vi-tuyen/">
+        <div class="thumb"><span class="big" aria-hidden="true">🌏</span><span class="sub" aria-hidden="true">0° 0°</span></div>
+        <div class="body">
+          <span class="subject">ĐỊA LÍ 6</span>
+          <h2>Kinh tuyến &amp; vĩ tuyến – Trái Đất 3D</h2>
+          <p>Xoay quả địa cầu, bấm vào bất kì điểm nào để xem kinh độ, vĩ độ và tìm vị trí của Việt Nam.</p>
+          <div class="chips"><span>Kinh tuyến</span><span>Vĩ tuyến</span><span>Tọa độ</span><span>3D</span></div>
+          <div class="go">Vào học</div>
+        </div>
+      </a>
+
+      <a class="card c-vt" href="khoa-hoc-vu-tru/">
+        <div class="thumb"><span class="big" aria-hidden="true">🪐</span><span class="sub" aria-hidden="true">1 → 4</span></div>
+        <div class="body">
+          <span class="subject">VŨ TRỤ</span>
+          <h2>Hành trình vũ trụ</h2>
+          <p>Thu nhỏ dần từng tầng: từ Trái Đất đến Hệ Mặt Trời, thiên hà và vũ trụ bao la trong bầu trời 3D.</p>
+          <div class="chips"><span>Hệ Mặt Trời</span><span>Thiên hà</span><span>3D</span></div>
+          <div class="go">Vào học</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="note">
+      <span aria-hidden="true" style="font-size:36px">📱</span>
+      <div><b>Mẹo:</b> <span>dùng máy tính hoặc máy tính bảng sẽ thấy rõ nhất. Các bài 3D cần kết nối mạng để tải thư viện hiển thị.</span></div>
+    </div>
+  </div>
+</main>
+
+<footer>Kiến thức lớp 6 · Bài học tương tác tự làm</footer>
+</body>
+</html>

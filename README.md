@@ -1,0 +1,10 @@
+# Kiến thức lớp 6
+
+Các bài học tương tác (HTML tĩnh, không cần build):
+
+- `/` – Trang chủ
+- `tin-hoc-bit-byte/` – Tin học 6: Bit, Byte, hệ nhị phân & dung lượng ảnh
+- `dia-ly-kinh-vi-tuyen/` – Địa lí 6: Kinh tuyến & vĩ tuyến (Trái Đất 3D)
+- `khoa-hoc-vu-tru/` – Hành trình vũ trụ
+
+Các bài 3D tải three.js từ CDN nên cần có mạng. Bật GitHub Pages (Settings → Pages → branch `main`, thư mục `/`) để xem online.

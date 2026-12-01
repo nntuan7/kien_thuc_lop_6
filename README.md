@@ -3,6 +3,7 @@
 Các bài học tương tác (HTML tĩnh, không cần build):
 
 - `/` – Trang chủ
+- `on-tap-ngu-van/` – Ôn tập học kì I Ngữ văn 6
 - `on-tap-su-dia/` – Ôn tập học kì I Lịch sử & Địa lí 6
 - `lich-thi/` – Lịch thi cuối học kì I lớp 6
 - `tin-hoc-bit-byte/` – Tin học 6: Bit, Byte, hệ nhị phân & dung lượng ảnh

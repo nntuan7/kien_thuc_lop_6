@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập học kì I – Ngữ văn 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8EC;--ink:#1D1B33;--muted:#5B5570;--line:#EADFCB;--sun:#FFC83D;--blue:#2F5BD3;--ok:#1b8f6a;--bad:#D93A3A;
+--dia:#1b8f6a;--su:#B5651D;
+--display:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;--body:"Be Vietnam Pro",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+header{background:var(--ink);color:var(--bg);padding:44px 0 56px;position:relative}
+.home{position:absolute;top:12px;right:14px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:14px;text-decoration:none;border:1px solid rgba(255,255,255,.3)}
+.tag{display:inline-block;background:var(--sun);color:var(--ink);font-weight:800;font-size:13px;padding:5px 13px;border-radius:999px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(32px,6vw,54px);line-height:1.08;margin:14px 0 8px}
+h1 span{color:var(--sun)}
+header p{margin:0;color:#DCD7EA;font-size:17px;max-width:620px}
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,248,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{padding:10px 18px}
+.prog{display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px}
+.track{flex:1;height:10px;background:#EADFCB;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--ok));transition:width .3s}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:2px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.van{border-color:#7a4bd6}
+.chip.on.van{background:#7a4bd6}
+.note{margin:22px 0 0;background:var(--sun);border-radius:18px;padding:14px 18px;font-size:15px}
+.topic{background:#fff;border:2px solid var(--line);border-radius:26px;margin:22px 0;overflow:hidden;scroll-margin-top:96px}
+.topic>h2{margin:0;padding:16px 22px;font-family:var(--display);font-size:26px;color:#fff;display:flex;align-items:center;gap:10px}
+.topic.van>h2{background:#7a4bd6}
+.topic>h2 small{font-family:var(--body);font-weight:700;font-size:12px;background:rgba(255,255,255,.22);padding:3px 10px;border-radius:99px;margin-left:auto;white-space:nowrap}
+.sec{padding:18px 22px;border-top:1px dashed var(--line)}
+.sec:first-of-type{border-top:0}
+.sec h3{margin:0 0 10px;font-family:var(--display);font-size:20px}
+.key{margin:0;padding-left:20px}.key li{margin:6px 0}
+.key b{color:var(--blue)}
+.q{margin:0 0 18px;padding-bottom:16px;border-bottom:1px dotted var(--line)}
+.q:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.qt{font-weight:700;margin:0 0 8px}
+.qt i{font-style:normal;color:var(--blue);margin-right:4px}
+.opts{display:grid;gap:7px}
+.opt{text-align:left;background:#F7F3EA;border:2px solid transparent;border-radius:12px;padding:9px 14px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.ok{background:#DDF4E8;border-color:var(--ok)}
+.opt.bad{background:#FCE0E0;border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:8px;font-size:14.5px;border-radius:12px;padding:8px 12px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#E8F7EF;color:#12684d}.fb.bad{background:#FDECEC;color:#9a2a2a}
+.tf{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:8px 0;border-top:1px dotted var(--line)}
+.tf .btns{display:flex;gap:6px}
+.tf button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:4px 12px;font-weight:800}
+.tf button.ok{background:#DDF4E8;border-color:var(--ok)}.tf button.bad{background:#FCE0E0;border-color:var(--bad)}
+.tf .fb{grid-column:1/-1;margin-top:0}
+.sa{display:flex;gap:8px;flex-wrap:wrap}
+.sa input{border:2px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit;width:140px}
+.sa button{border:0;background:var(--ink);color:#fff;border-radius:10px;padding:8px 16px;font-weight:800}
+.essay summary{cursor:pointer;font-weight:700;list-style:none;display:flex;gap:8px;align-items:flex-start}
+.essay summary::before{content:"▸";color:var(--blue);transition:transform .15s}
+.essay[open] summary::before{transform:rotate(90deg)}
+.essay{margin:0 0 10px;background:#F7F3EA;border-radius:14px;padding:12px 16px}
+.essay .ans{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:15.5px}
+.essay .ans ul{margin:4px 0 0;padding-left:20px}
+.lab{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.lab.dc{background:#DDF4E8;color:#12684d}.lab.gy{background:#FFF1C9;color:#7a5a00}
+details.ext{background:linear-gradient(135deg,#EEF1FF,#F6EEFF);border-radius:18px;margin:0;padding:14px 18px}
+details.ext summary{cursor:pointer;font-family:var(--display);font-size:19px;font-weight:800;color:#4a3bb0}
+details.ext ul{margin:10px 0 0;padding-left:20px}details.ext li{margin:6px 0}
+.mini{margin-top:10px;background:#fff;border-radius:12px;padding:8px 14px;font-weight:600;font-size:15px}
+.hide{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:24px 18px 48px}
+.reset{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:6px 16px;font-weight:800;margin:0 auto;display:block}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+blockquote.read{margin:0 0 4px;background:#FFF1C9;border-left:5px solid var(--sun);border-radius:12px;padding:12px 16px;font-size:16px}
+textarea.w{width:100%;min-height:150px;border:2px solid var(--line);border-radius:14px;padding:12px;font:inherit}
+.chk{margin:10px 0 0;padding:0;list-style:none}.chk li{padding:4px 0}.chk .y::before{content:"✔ ";color:var(--ok)}.chk .n::before{content:"✘ ";color:var(--bad)}
+.cnt{font-weight:800;margin:8px 0}
+</style>
+</head>
+<body>
+<header><a class="home" href="../">🏠 Trang chủ</a>
+  <div class="wrap">
+    <span class="tag">LỚP 6 · NĂM HỌC 2026–2027</span>
+    <h1>Ôn tập <span>Ngữ văn</span></h1>
+    <p>Đọc hiểu truyện, thơ lục bát, Tiếng Việt và viết đoạn văn: cách làm từng dạng câu, luyện tập có chấm điểm, đáp án mẫu và công cụ kiểm tra đoạn văn.</p>
+  </div>
+</header>
+
+<div class="bar"><div class="wrap">
+  <div class="prog"><span id="pTxt">0/0</span><div class="track"><div class="fill" id="pFill"></div></div><span id="pOk">✔ 0</span></div>
+  <div class="chips" id="chips"></div>
+</div></div>
+
+<main class="wrap">
+  <div class="note">📌 <b>Cấu trúc đề:</b> Đọc – hiểu (truyện, thơ lục bát, Tiếng Việt) <b>6,0 điểm</b> · Viết đoạn văn khoảng 200 chữ cảm xúc về bài thơ lục bát <b>4,0 điểm</b>. Đề cương không nêu tên văn bản cụ thể nên các ngữ liệu bên dưới là <b>truyện tự soạn và ca dao</b>; hãy áp dụng cùng cách làm cho truyện, bài thơ em đã học.</div>
+  <div id="topics"></div>
+  <button class="reset" id="reset">↺ Làm lại tất cả</button>
+</main>
+<footer>Câu trắc nghiệm nhiều lựa chọn và tự luận lấy từ đề cương. Câu đúng/sai và trả lời ngắn do mình soạn thêm để luyện (đề cương chỉ nêu bài và mục).</footer>
+
+<script>
+var MODEL='Bài ca dao "Công cha như núi Thái Sơn" của dân gian là lời nhắn nhủ về công ơn cha mẹ khiến em xúc động và biết ơn sâu sắc. Đọc hai câu đầu, em thấy lòng mình lắng lại khi tình cha và tình mẹ được ví với những hình ảnh thật lớn lao: "núi Thái Sơn" sừng sững, vững chãi như sự che chở của cha, còn "nước trong nguồn chảy ra" dịu dàng, bền bỉ như tình thương của mẹ. Phép so sánh với từ "như" giúp những tình cảm vô hình trở nên cụ thể, dễ hình dung. Đến hai câu sau, lời thơ chuyển thành lời khuyên giản dị: "Một lòng thờ mẹ kính cha / Cho tròn chữ hiếu mới là đạo con", khiến em tự nhìn lại mình và thấy cần biết yêu thương, vâng lời cha mẹ hơn. Thể thơ lục bát với nhịp thơ êm ái, cách gieo vần "cha - ra" làm bài ca dao dễ thuộc, dễ nhớ như một lời ru. Khép lại bài ca dao, trong em còn đọng mãi lòng biết ơn và niềm tự hào về mái ấm gia đình.';
+var T=[
+{id:"truyen",s:"van",ic:"📖",t:"Đọc hiểu truyện",ref:"Phần Đọc – hiểu",
+ key:["<b>Ngôi kể</b>: người kể xưng <b>\"tôi\"</b> → ngôi thứ <b>nhất</b>; người kể giấu mình, gọi nhân vật bằng tên (ông Sáu, cô bé…) → ngôi thứ <b>ba</b>.","<b>Ngoại hình</b>: tìm chi tiết tả dáng người, khuôn mặt, mái tóc, đôi mắt, trang phục… Trích đúng từ ngữ trong văn bản.","<b>Hành động, thái độ</b>: tìm các động từ (chạy, nhặt, lau…) và lời nói, nét mặt, cử chỉ (mỉm cười, cúi đầu…).","<b>Nhận xét cách ứng xử</b>: nêu cách ứng xử (tốt/chưa tốt) → <b>vì sao</b> → em nghĩ gì, học được gì (cảm xúc, bài học).","Mẫu trả lời: <i>Chi tiết → Nhận xét về nhân vật → Ý kiến, bài học của em.</i>"],
+ read:"<b>Ngữ liệu (tự soạn để luyện tập):</b><br>Ông Sáu có dáng người gầy gò, lưng hơi còng, mái tóc bạc trắng như cước. Đôi mắt ông nhỏ nhưng sáng, hiền như mắt trẻ thơ. Sáng nào ông cũng dậy sớm quét sân, tưới mấy luống rau rồi mới uống nước chè. Hôm ấy, thấy cậu bé hàng xóm làm rơi quyển vở xuống vũng nước, ông vội vàng chạy đến, nhẹ nhàng nhặt lên, dùng vạt áo lau từng trang một. Ông mỉm cười bảo: \"Không sao đâu cháu, phơi nắng một lúc là khô thôi.\" Cậu bé cúi đầu, đỏ mặt, nói lí nhí lời cảm ơn.",
+ mc:[
+ {q:"Người kể chuyện trong đoạn trích dùng ngôi kể thứ mấy?",o:["Ngôi thứ nhất","Ngôi thứ hai","Ngôi thứ ba","Vừa ngôi thứ nhất vừa ngôi thứ ba"],a:2,e:"Người kể không xưng \"tôi\", gọi nhân vật là \"ông Sáu\", \"cậu bé\": ngôi thứ ba."},
+ {q:"Chi tiết nào dưới đây miêu tả ngoại hình của ông Sáu?",o:["Dậy sớm quét sân","Mái tóc bạc trắng như cước","Mỉm cười bảo cậu bé","Chạy đến nhặt quyển vở"],a:1,e:"Tóc bạc trắng như cước là chi tiết tả ngoại hình; các ý còn lại là hành động."},
+ {q:"Hành động \"dùng vạt áo lau từng trang một\" cho thấy ông Sáu là người như thế nào?",o:["Cẩu thả, vội vã","Cẩn thận, ân cần","Nghiêm khắc, khó tính","Thờ ơ, lạnh nhạt"],a:1,e:"\"Nhẹ nhàng\", \"từng trang một\" cho thấy sự cẩn thận, ân cần."},
+ {q:"Câu \"Tôi nhớ mãi buổi chiều mưa ấy, khi bà đứng chờ tôi trước cổng trường.\" được kể theo ngôi thứ mấy?",o:["Ngôi thứ nhất","Ngôi thứ hai","Ngôi thứ ba","Không xác định được"],a:0,e:"Người kể xưng \"tôi\": ngôi thứ nhất."},
+ {q:"Cách ứng xử của ông Sáu với cậu bé gợi cho em bài học nào?",o:["Nên tránh xa người lạ","Biết quan tâm, giúp đỡ người khác bằng thái độ nhẹ nhàng, ân cần","Chỉ nên giúp người thân","Không nên làm phiền ai"],a:1,e:"Ông giúp đỡ không trách mắng, còn động viên cậu bé."}],
+ es:[
+ {q:"Nêu các chi tiết miêu tả ngoại hình của ông Sáu.",lb:"Đáp án mẫu cho ngữ liệu",a:"<ul><li>Dáng người <b>gầy gò</b>, lưng <b>hơi còng</b>.</li><li>Mái tóc <b>bạc trắng như cước</b>.</li><li>Đôi mắt <b>nhỏ nhưng sáng, hiền như mắt trẻ thơ</b>.</li></ul>"},
+ {q:"Nêu các hành động, thái độ của ông Sáu khi cậu bé làm rơi vở.",lb:"Đáp án mẫu cho ngữ liệu",a:"<ul><li><b>Hành động:</b> vội vàng chạy đến, nhẹ nhàng nhặt vở lên, dùng vạt áo lau từng trang.</li><li><b>Lời nói, thái độ:</b> mỉm cười, an ủi cậu bé: \"Không sao đâu cháu…\" (ân cần, không trách mắng).</li></ul>"},
+ {q:"Nhận xét cách ứng xử của ông Sáu. Em nghĩ gì về cách ứng xử đó?",lb:"Đáp án mẫu cho ngữ liệu",a:"<ul><li><b>Nhận xét:</b> ông ứng xử nhân hậu, nhẹ nhàng, biết quan tâm người khác (cẩn thận lau từng trang, an ủi bằng lời nói dịu dàng).</li><li><b>Suy nghĩ:</b> đó là cách ứng xử đáng quý, làm cậu bé bớt lo, thấy ấm lòng. Em học được cách giúp đỡ mọi người bằng sự chân thành, tế nhị.</li></ul>"}],
+ ext:["<b>Lời người kể</b> và <b>lời nhân vật</b> khác nhau: lời nhân vật thường nằm trong dấu ngoặc kép hoặc sau dấu gạch đầu dòng.","Ngôi thứ nhất: kể thấy gần gũi, bộc lộ cảm xúc trực tiếp. Ngôi thứ ba: kể linh hoạt, bao quát nhiều nhân vật.","Khi nhận xét nhân vật, dùng các từ chỉ phẩm chất: <b>nhân hậu, chăm chỉ, dũng cảm, trung thực, vị tha, giàu tình thương…</b>"]},
+
+{id:"luc-bat",s:"van",ic:"🎋",t:"Thơ lục bát",ref:"Phần Đọc – hiểu",
+ key:["<b>Thể thơ lục bát</b>: các dòng thơ <b>6 tiếng (lục)</b> và <b>8 tiếng (bát)</b> đan xen nhau.","<b>Vần</b>: tiếng cuối dòng lục vần với tiếng thứ <b>6</b> dòng bát; tiếng cuối dòng bát vần với tiếng thứ <b>6</b> dòng lục tiếp theo.","<b>Nhịp</b>: thường nhịp chẵn (2/2/2 ở dòng lục; 4/4 ở dòng bát).","Hình ảnh đặc sắc: chọn từ ngữ, hình ảnh nổi bật → nêu <b>vẻ đẹp / ý nghĩa</b>.","Biện pháp tu từ: <b>gọi tên</b> (so sánh, nhân hóa, ẩn dụ…) → <b>chỉ ra từ ngữ</b> → <b>tác dụng</b> (làm cho hình ảnh sinh động, gợi cảm…).","Giải thích chi tiết: hiểu <b>nghĩa đen</b> → nghĩa sâu xa → liên hệ ý chính. Bài học: <b>nhận thức</b> (hiểu ra điều gì) và <b>hành động</b> (em sẽ làm gì)."],
+ read:"<b>Ngữ liệu 1 (ca dao):</b><br>Công cha như núi Thái Sơn<br>Nghĩa mẹ như nước trong nguồn chảy ra<br>Một lòng thờ mẹ kính cha<br>Cho tròn chữ hiếu mới là đạo con.<br><br><b>Ngữ liệu 2 (ca dao):</b><br>Ai ơi bưng bát cơm đầy<br>Dẻo thơm một hạt đắng cay muôn phần.",
+ mc:[
+ {q:"Bài ca dao 1 được viết theo thể thơ nào?",o:["Thơ bốn chữ","Thơ năm chữ","Thơ lục bát","Thơ tự do"],a:2,e:"Các dòng lần lượt có 6, 8, 6, 8 tiếng: lục bát."},
+ {q:"Dấu hiệu nhận biết thể thơ lục bát là",o:["Các dòng đều có 7 tiếng","Dòng 6 tiếng xen kẽ dòng 8 tiếng","Không gieo vần","Mỗi khổ có 5 dòng"],a:1,e:"Lục bát: 6 tiếng – 8 tiếng đan xen, gieo vần theo quy tắc."},
+ {q:"Tiếng cuối câu bát \"Nghĩa mẹ như nước trong nguồn chảy ra\" (\"ra\") vần với tiếng nào ở câu lục tiếp theo \"Một lòng thờ mẹ kính cha\"?",o:["Một","thờ","mẹ","cha"],a:3,e:"\"ra\" vần với \"cha\" (tiếng thứ 6 của dòng lục)."},
+ {q:"Biện pháp tu từ trong câu \"Công cha như núi Thái Sơn\" là",o:["So sánh","Nhân hoá","Hoán dụ","Điệp ngữ"],a:0,e:"Có từ so sánh \"như\": so sánh công cha với núi Thái Sơn."},
+ {q:"Tác dụng của biện pháp tu từ ở câu trên là",o:["Làm nổi bật công lao to lớn, vững chãi của cha","Cho thấy cha là người giàu có","Miêu tả cảnh núi non","Kể lại một câu chuyện"],a:0,e:"Hình ảnh núi Thái Sơn gợi sự cao lớn, vững chãi: công ơn cha rất lớn."},
+ {q:"Em hiểu thế nào về câu \"Dẻo thơm một hạt đắng cay muôn phần\"?",o:["Hạt cơm rất đắng","Mỗi hạt cơm dẻo thơm là kết quả của bao vất vả, đắng cay của người làm ra","Cơm nấu thường bị khê","Người nông dân thích ăn cơm đắng"],a:1,e:"\"Đắng cay muôn phần\": nhiều nỗi vất vả của người lao động."},
+ {q:"Bài học nhận thức rút ra từ bài ca dao 2 là",o:["Biết quý trọng thành quả lao động, biết ơn người làm ra hạt gạo","Không nên ăn cơm","Chỉ nên ăn đồ thơm ngon","Không cần quan tâm đến người khác"],a:0,e:"Hạt cơm dẻo thơm do bao công sức: cần trân trọng."}],
+ tf:[{q:"Về thể thơ lục bát",it:[["Câu lục có 6 tiếng, câu bát có 8 tiếng.",1,"Đúng."],["Tiếng cuối câu lục vần với tiếng thứ sáu của câu bát.",1,"Đúng."],["Mọi dòng thơ lục bát đều có 7 tiếng.",0,"Sai: dòng 6 tiếng và 8 tiếng đan xen."],["Thơ lục bát không có vần.",0,"Sai: lục bát gieo vần chặt chẽ."]]}],
+ es:[
+ {q:"Xác định một hình ảnh đặc sắc trong ngữ liệu 1 và nêu tác dụng.",lb:"Đáp án mẫu cho ngữ liệu",a:"<ul><li>Hình ảnh <b>\"núi Thái Sơn\"</b> (hoặc <b>\"nước trong nguồn chảy ra\"</b>).</li><li>Núi Thái Sơn cao lớn, vững chãi: ví công cha. Nước trong nguồn dạt dào, không bao giờ cạn: ví nghĩa mẹ. Hình ảnh giúp người đọc cảm nhận công ơn cha mẹ to lớn, vĩnh viễn.</li></ul>"},
+ {q:"Từ ngữ liệu 1, nêu bài học nhận thức và hành động của em.",lb:"Đáp án mẫu cho ngữ liệu",a:"<ul><li><b>Nhận thức:</b> hiểu công ơn cha mẹ vô cùng to lớn, phải biết ơn và hiếu thảo.</li><li><b>Hành động:</b> vâng lời, chăm chỉ học tập, giúp đỡ việc nhà, quan tâm hỏi han cha mẹ.</li></ul>"}],
+ ext:["<b>Truyện Kiều</b> của Nguyễn Du (3254 câu) cũng viết bằng thể thơ lục bát: lục bát là thể thơ truyền thống đặc trưng của người Việt.","Nhịp ví dụ: <i>Ai ơi / bưng bát / cơm đầy</i> (2/2/2); <i>Dẻo thơm một hạt / đắng cay muôn phần</i> (4/4).","Khi bài thơ \"đã học\" có trong đề: nhớ tên bài, tên tác giả, vài câu thơ đắt và biện pháp tu từ chính."]},
+
+{id:"cum-tu",s:"van",ic:"🧩",t:"Tiếng Việt: cụm từ & mở rộng câu",ref:"Tiếng Việt",
+ key:["<b>Cụm danh từ</b>: phần trước (<i>những, các, mấy, một…</i>) + <b>danh từ trung tâm</b> + phần sau (đặc điểm, vị trí…). Ví dụ: <b>mấy chú mèo con</b>.","<b>Cụm động từ</b>: phần trước (<i>đã, đang, sẽ, vẫn…</i>) + <b>động từ trung tâm</b> + phần sau (bổ ngữ). Ví dụ: <b>đang ngủ trên bậc thềm</b>.","<b>Cụm tính từ</b>: phần trước (<i>rất, hơi, khá…</i>) + <b>tính từ trung tâm</b> + phần sau. Ví dụ: <b>rất tươi</b>.","<b>Mở rộng thành phần chính</b> (chủ ngữ, vị ngữ) bằng cụm từ: <i>Chim hót.</i> → <i>Những chú chim sâu đang hót líu lo trên cành.</i>","<b>Tác dụng</b>: cung cấp thông tin cụ thể, chi tiết hơn; câu sinh động, rõ ý."],
+ mc:[
+ {q:"Cụm danh từ trong câu \"Mấy chú mèo con đang ngủ trên bậc thềm.\" là",o:["Mấy chú mèo con","đang ngủ","trên bậc thềm","ngủ trên bậc thềm"],a:0,e:"\"Mấy\" (phụ trước) + \"chú mèo\" (trung tâm) + \"con\" (phụ sau)."},
+ {q:"Cụm động từ trong câu trên là",o:["Mấy chú mèo","đang ngủ trên bậc thềm","bậc thềm","mèo con đang"],a:1,e:"\"đang\" (phụ trước) + \"ngủ\" (trung tâm) + \"trên bậc thềm\" (phụ sau)."},
+ {q:"Cụm tính từ trong câu \"Nụ cười của bé rất tươi.\" là",o:["Nụ cười của bé","rất tươi","của bé","bé rất"],a:1,e:"\"rất\" bổ sung mức độ cho tính từ \"tươi\"."},
+ {q:"Các từ \"đã, đang, sẽ\" đứng trước động từ để chỉ",o:["Số lượng","Thời gian","Mức độ","Vị trí"],a:1,e:"Chúng chỉ thời gian của hoạt động."},
+ {q:"Câu nào mở rộng chủ ngữ bằng một cụm danh từ?",o:["Chim hót.","Những chú chim sâu hót.","Chim hót líu lo.","Chim đã hót."],a:1,e:"\"Những chú chim sâu\" là cụm danh từ làm chủ ngữ."},
+ {q:"Tác dụng của việc mở rộng thành phần chính bằng cụm từ là",o:["Làm câu dài cho đủ số chữ","Cung cấp thông tin cụ thể, chi tiết hơn","Làm câu khó hiểu hơn","Đổi nghĩa của câu"],a:1,e:"Cụm từ giúp thông tin cụ thể, sinh động hơn."}],
+ tf:[{q:"Về cụm từ",it:[["Cụm danh từ có danh từ làm thành tố trung tâm.",1,"Đúng."],["Cụm động từ có tính từ làm thành tố trung tâm.",0,"Sai: trung tâm là động từ."],["Trong cụm \"rất đẹp\", thành tố trung tâm là \"rất\".",0,"Sai: trung tâm là tính từ \"đẹp\"."],["Mở rộng câu bằng cụm từ giúp câu rõ nghĩa, cụ thể hơn.",1,"Đúng."]]}],
+ es:[
+ {q:"Tìm cụm danh từ, cụm động từ, cụm tính từ trong câu: \"Cô giáo em rất hiền, đang giảng một bài thơ lục bát.\"",lb:"Đáp án mẫu",a:"<ul><li><b>Cụm danh từ:</b> cô giáo em; một bài thơ lục bát.</li><li><b>Cụm tính từ:</b> rất hiền.</li><li><b>Cụm động từ:</b> đang giảng một bài thơ lục bát.</li></ul>"},
+ {q:"Mở rộng câu \"Gió thổi.\" thành câu có cụm danh từ làm chủ ngữ và cụm động từ làm vị ngữ. Nêu tác dụng.",lb:"Đáp án mẫu",a:"<ul><li><b>Câu mở rộng:</b> <i>Những cơn gió mùa thu đang thổi nhè nhẹ qua sân trường.</i></li><li>Cụm danh từ: <i>những cơn gió mùa thu</i>; cụm động từ: <i>đang thổi nhè nhẹ qua sân trường</i>.</li><li><b>Tác dụng:</b> cho biết rõ gió nào, thổi thế nào, ở đâu: câu cụ thể, giàu hình ảnh hơn.</li></ul>"}],
+ ext:["Mẹo tìm cụm: tìm từ trung tâm (danh/động/tính từ) rồi xem các từ đi kèm <b>trước</b> và <b>sau</b> nó.","Có thể gặp <b>cụm danh từ lồng trong cụm động từ</b>: <i>đang giảng [một bài thơ lục bát]</i>: nên đọc kĩ đề xem hỏi cụm nào.","Khi viết văn, hãy dùng cụm từ để tả cho đầy đủ: thay vì \"chim hót\" hãy viết \"những chú chim sâu hót líu lo\"."]},
+
+{id:"tu",s:"van",ic:"🔤",t:"Tiếng Việt: từ đồng âm, đa nghĩa, hoán dụ",ref:"Tiếng Việt",
+ key:["<b>Từ đồng âm</b>: giống nhau về âm nhưng <b>nghĩa khác hẳn, không liên quan</b>. VD: <i>bàn</i> (cái bàn) – <i>bàn</i> (bàn bạc).","<b>Từ đa nghĩa</b>: một từ có <b>nhiều nghĩa có liên quan</b> (nghĩa gốc → nghĩa chuyển). VD: <i>chân</i> người, <i>chân</i> bàn, <i>chân</i> núi.","<b>Hoán dụ</b>: gọi tên sự vật, hiện tượng bằng tên của sự vật khác <b>có quan hệ gần gũi</b>. VD: <i>cây bút</i> (nhà văn), <i>cả làng</i> (người dân trong làng).","Cách phân biệt đồng âm / đa nghĩa: xem nghĩa của các từ <b>có liên hệ</b> với nhau không."],
+ mc:[
+ {q:"Trong câu \"Em ngồi vào bàn để bàn bài với bạn\", hai từ \"bàn\" là",o:["Từ đa nghĩa","Từ đồng âm","Từ trái nghĩa","Từ đồng nghĩa"],a:1,e:"\"Cái bàn\" và \"bàn bạc\" giống âm, nghĩa không liên quan."},
+ {q:"Từ \"chân\" trong \"chân bàn\", \"chân núi\", \"chân em\" là",o:["Từ đa nghĩa","Từ đồng âm","Từ trái nghĩa","Từ láy"],a:0,e:"Các nghĩa đều liên quan (phần dưới cùng, phần dùng để đỡ)."},
+ {q:"Để phân biệt từ đồng âm và từ đa nghĩa, cần dựa vào",o:["Cách viết","Nghĩa có liên quan hay không","Số tiếng","Vị trí trong câu"],a:1,e:"Đa nghĩa: các nghĩa liên quan; đồng âm: nghĩa không liên quan."},
+ {q:"Câu nào sau đây dùng hoán dụ?",o:["Anh ấy là một cây bút trẻ đầy triển vọng.","Mặt trời lên cao.","Em học bài.","Trời mưa to."],a:0,e:"\"Cây bút\" (vật dụng) chỉ nhà văn (người dùng): hoán dụ."},
+ {q:"Trong câu \"Cả làng đổ ra sân đình xem hội\", từ \"làng\" chỉ",o:["Ngôi làng","Cổng làng","Người dân trong làng","Đất làng"],a:2,e:"Gọi người dân bằng nơi họ sống: hoán dụ."}],
+ tf:[{q:"Về từ đồng âm, đa nghĩa, hoán dụ",it:[["Từ đa nghĩa có nghĩa gốc và các nghĩa chuyển.",1,"Đúng."],["Hoán dụ là gọi sự vật bằng tên sự vật khác có quan hệ gần gũi.",1,"Đúng."],["Từ đồng âm là những từ giống âm và nghĩa liên quan chặt chẽ.",0,"Sai: nghĩa của từ đồng âm không liên quan."],["\"Cả lớp\" trong \"Cả lớp im phăng phắc\" là hoán dụ chỉ các bạn trong lớp.",1,"Đúng: gọi người bằng nơi chứa."]]}],
+ es:[
+ {q:"Đặt hai câu có từ \"đá\" sao cho hai từ \"đá\" là từ đồng âm.",lb:"Đáp án mẫu",a:"<ul><li>Bạn Nam <b>đá</b> quả bóng rất xa. (động từ)</li><li>Con đường lát bằng <b>đá</b> xám. (danh từ: chất liệu)</li></ul>Hai từ giống âm nhưng nghĩa khác hẳn nhau, không liên quan."},
+ {q:"Câu ca dao \"Một cây làm chẳng nên non\" có dùng hoán dụ không? Vì sao?",lb:"Gợi ý trả lời",a:"Câu ca dao này thường được hiểu là <b>ẩn dụ</b> (một người đơn lẻ không làm nên việc lớn), không phải hoán dụ. Em cần phân biệt: <b>ẩn dụ</b> dựa trên nét <i>giống nhau</i>; <b>hoán dụ</b> dựa trên quan hệ <i>gần gũi</i> (bộ phận – toàn thể, vật chứa – vật bị chứa…)."}],
+ ext:["<b>Các biện pháp tu từ hay gặp</b> (liên quan đến bài viết):","So sánh: <i>Thân em như tấm lụa đào</i> (ca dao). Nhân hoá: <i>Trâu ơi ta bảo trâu này</i> (ca dao). Ẩn dụ: <i>Thuyền về có nhớ bến chăng</i> (thuyền – bến chỉ người đi, người ở). Hoán dụ: <i>Đầu xanh có tội tình gì</i> (Nguyễn Du: \"đầu xanh\" chỉ người trẻ). Nói giảm nói tránh: <i>Bà đã đi xa</i> (thay cho \"bà đã mất\").","Mẹo: thấy các từ <b>như, tựa, là, bao nhiêu… bấy nhiêu</b> → so sánh; vật vô tri được tả như người → nhân hoá."]},
+
+{id:"viet",s:"van",ic:"✍️",t:"Viết đoạn văn cảm xúc về bài thơ lục bát",ref:"Tạo lập văn bản · 4,0 điểm",tool:1,
+ key:["<b>Mở đoạn</b>: giới thiệu đầy đủ, chính xác <b>nhan đề</b> và <b>tên tác giả</b>; nêu ấn tượng, cảm xúc chung.","<b>Thân đoạn</b>: (1) cảm xúc về <b>nội dung, chủ đề</b>; (2) cảm xúc về <b>nghệ thuật</b> (thể lục bát, vần, nhịp, giọng điệu, hình ảnh, biện pháp tu từ); (3) <b>trích dẫn</b> chính xác từ ngữ, câu thơ tiêu biểu, tránh diễn xuôi.","<b>Kết đoạn</b>: khái quát cảm xúc lắng đọng.","<b>Hình thức</b>: khoảng <b>200 chữ</b>; viết lùi đầu dòng, viết hoa chữ cái đầu, kết thúc bằng dấu chấm; <b>không xuống dòng</b>, chỉ một đoạn văn.","Chú ý chính tả, dùng từ; <b>liên kết câu</b> bằng từ nối: <i>trước hết, đặc biệt, bên cạnh đó, qua đó…</i>"],
+ mc:[
+ {q:"Mở đoạn cần có nội dung nào?",o:["Nhan đề, tên tác giả và ấn tượng chung về bài thơ","Kể lại toàn bộ bài thơ","Lời cảm ơn thầy cô","Một câu hỏi tu từ bất kì"],a:0,e:"Giới thiệu bài thơ và nêu cảm xúc khái quát."},
+ {q:"Về hình thức, bài viết phải",o:["Xuống dòng sau mỗi ý","Viết liền thành một đoạn văn, không xuống dòng","Chia thành 3 đoạn","Viết dưới dạng gạch đầu dòng"],a:1,e:"Đề yêu cầu tuyệt đối không xuống dòng tách thành nhiều đoạn."},
+ {q:"Khi dẫn chứng thơ, em nên",o:["Chép lại toàn bộ bài thơ","Trích chính xác từ ngữ, câu thơ tiêu biểu, tránh diễn xuôi","Tự đặt thêm câu thơ cho hay","Không cần trích dẫn"],a:1,e:"Dẫn chứng chọn lọc, đúng nguyên văn."}],
+ es:[{q:"Xem đoạn văn mẫu (khoảng 195 chữ) về bài ca dao \"Công cha như núi Thái Sơn\"",lb:"Đoạn mẫu (có thể thay bằng bài thơ em đã học)",a:"<p style=\"margin:0\">"+MODEL+"</p><p style=\"margin:10px 0 0\"><b>Phân tích:</b> Mở đoạn (nhan đề + cảm xúc chung) → Thân đoạn (nội dung: hình ảnh núi, nước nguồn; lời khuyên → nghệ thuật: so sánh, lục bát, vần) → Kết đoạn (cảm xúc lắng đọng). <i>Lưu ý:</i> ca dao không có tác giả nên ghi \"của dân gian\"; khi viết về bài thơ có tác giả hãy ghi <b>tên tác giả</b> chính xác.</p>"}],
+ ext:["Từ chỉ cảm xúc: <i>xúc động, bồi hồi, rung động, biết ơn, tự hào, yêu mến, nao nức, lắng đọng…</i>","Mẫu câu: <i>Em ấn tượng nhất với hình ảnh …; Cách gieo vần … làm cho bài thơ …; Qua đó, em hiểu rằng …</i>","Khi xong bài, đọc lại: soát lỗi chính tả, dấu chấm cuối đoạn, đếm chữ. Có thể dùng <b>công cụ kiểm tra</b> ở trên trang."]}
+];
+var total=0,done=0,okc=0,state={};
+function norm(s){return s.toString().trim().toLowerCase().replace(/\s+/g,"").replace(/,/g,".")}
+function bump(ok,key){ if(state[key])return false; state[key]=1; done++; if(ok)okc++; upd(); return true}
+function upd(){document.getElementById("pTxt").textContent=done+"/"+total+" câu";document.getElementById("pOk").textContent="✔ "+okc;document.getElementById("pFill").style.width=(total?done*100/total:0)+"%"}
+function wc(s){return s.trim()?s.trim().split(/\s+/).length:0}
+function writer(){
+  var d=el('<div class="sec"><h3>🔎 Công cụ kiểm tra đoạn văn <small style="font-weight:600;color:#5B5570">(chỉ kiểm tra hình thức, không chấm nội dung)</small></h3><textarea class="w" placeholder="Dán đoạn văn của em vào đây..."></textarea><div class="cnt"></div><ul class="chk"></ul></div>');
+  var ta=d.querySelector("textarea"),cnt=d.querySelector(".cnt"),ul=d.querySelector(".chk");
+  ta.oninput=function(){var s=ta.value,t=s.trim(),n=wc(s);cnt.textContent="Số chữ (tiếng): "+n+" (mục tiêu khoảng 200, chấp nhận 170 – 230)";
+    var items=[[n>=170&&n<=230,"Độ dài khoảng 200 chữ"],[t.length>0&&!/\n\s*\S/.test(t),"Viết liền một đoạn, không xuống dòng"],[/^[A-ZÀ-Ỹ]/.test(t),"Bắt đầu bằng chữ viết hoa"],[/[.]$/.test(t),"Kết thúc bằng dấu chấm"],[/["“”]/.test(t),"Có trích dẫn trong dấu ngoặc kép (nhan đề, câu thơ)"],[/lục bát/i.test(t),"Nhắc đến thể thơ lục bát"],[/(vần|nhịp|so sánh|nhân hoá|nhân hóa|ẩn dụ|hoán dụ|nói giảm|điệp)/i.test(t),"Có nói về nghệ thuật (vần, nhịp, biện pháp tu từ)"],[/(xúc động|bồi hồi|rung động|biết ơn|tự hào|yêu|thương|nhớ|ấn tượng|cảm nhận|lắng đọng)/i.test(t),"Có từ ngữ bộc lộ cảm xúc"]];
+    ul.innerHTML=t?items.map(function(i){return'<li class="'+(i[0]?"y":"n")+'">'+i[1]+"</li>"}).join(""):""};
+  return d}
+function el(h){var d=document.createElement("div");d.innerHTML=h.trim();return d.firstChild}
+
+var root=document.getElementById("topics"),chips=document.getElementById("chips");
+function build(){
+  root.innerHTML="";chips.innerHTML="";total=0;done=0;okc=0;state={};
+  T.forEach(function(t){
+    var a=el('<a class="chip '+t.s+'" href="#'+t.id+'">'+t.ic+" "+t.t+"</a>");chips.appendChild(a);
+    var sec=el('<section class="topic '+t.s+'" id="'+t.id+'" data-s="'+t.s+'"><h2><span>'+t.ic+"</span>"+t.t+"<small>"+t.ref+"</small></h2></section>");
+    sec.appendChild(el('<div class="sec"><h3>📝 Trọng tâm cần nhớ</h3><ul class="key">'+t.key.map(function(k){return"<li>"+k+"</li>"}).join("")+"</ul></div>"));
+    if(t.read)sec.appendChild(el('<div class="sec"><blockquote class="read">'+t.read+'</blockquote></div>'));
+    if(t.tool)sec.appendChild(writer());
+    if(t.mc){var s1=el('<div class="sec"><h3>✅ Trắc nghiệm</h3></div>');
+      t.mc.forEach(function(m,i){total++;var key=t.id+"m"+i;
+        var q=el('<div class="q"><p class="qt"><i>Câu '+(i+1)+'.</i> '+m.q+'</p><div class="opts"></div><div class="fb"></div></div>');
+        var box=q.querySelector(".opts"),fb=q.querySelector(".fb");
+        m.o.forEach(function(o,j){var b=el('<button class="opt"></button>');b.textContent=String.fromCharCode(65+j)+". "+o;
+          b.onclick=function(){var ok=j===m.a;bump(ok,key);box.querySelectorAll("button").forEach(function(x,k){x.disabled=true;if(k===m.a)x.classList.add("ok")});if(!ok)b.classList.add("bad");fb.className="fb show "+(ok?"ok":"bad");fb.textContent=(ok?"✔ Chính xác! ":"✘ Chưa đúng. ")+m.e};box.appendChild(b)});
+        s1.appendChild(q)});sec.appendChild(s1)}
+    if(t.tf){var s2=el('<div class="sec"><h3>⚖️ Đúng – Sai</h3></div>');
+      t.tf.forEach(function(g,gi){s2.appendChild(el('<p class="qt">'+g.q+". Mỗi ý chọn Đúng hoặc Sai:</p>"));
+        g.it.forEach(function(it,k){total++;var key=t.id+"t"+gi+"_"+k;
+          var r=el('<div class="tf"><span><b>'+String.fromCharCode(97+k)+")</b> "+it[0]+'</span><span class="btns"><button data-v="1">Đúng</button><button data-v="0">Sai</button></span><div class="fb"></div></div>');
+          r.querySelectorAll("button").forEach(function(b){b.onclick=function(){var v=+b.dataset.v,ok=v===it[1];bump(ok,key);r.querySelectorAll("button").forEach(function(x){x.disabled=true;if(+x.dataset.v===it[1])x.classList.add("ok")});if(!ok)b.classList.add("bad");var f=r.querySelector(".fb");f.className="fb show "+(ok?"ok":"bad");f.textContent=(ok?"✔ ":"✘ ")+it[2]}});
+          s2.appendChild(r)})});sec.appendChild(s2)}
+    if(t.sa){var s3=el('<div class="sec"><h3>✏️ Trả lời ngắn <small style="font-weight:600;color:#5B5570">(chỉ ghi đáp án, không quá 4 kí tự)</small></h3></div>');
+      t.sa.forEach(function(s,i){total++;var key=t.id+"s"+i;
+        var q=el('<div class="q"><p class="qt"><i>Câu '+(i+1)+'.</i> '+s.q+'</p><div class="sa"><input maxlength="6" aria-label="Đáp án"><button>Kiểm tra</button></div><div class="fb"></div></div>');
+        var inp=q.querySelector("input"),btn=q.querySelector("button"),fb=q.querySelector(".fb");
+        function chk(){if(state[key]||!inp.value.trim())return;var ok=s.a.indexOf(norm(inp.value))>-1;bump(ok,key);inp.disabled=btn.disabled=true;fb.className="fb show "+(ok?"ok":"bad");fb.textContent=(ok?"✔ Đúng! ":"✘ Chưa đúng. Đáp án: "+s.a[0].toUpperCase()+". ")+s.e}
+        btn.onclick=chk;inp.onkeydown=function(e){if(e.key==="Enter")chk()};s3.appendChild(q)});sec.appendChild(s3)}
+    if(t.es){var s4=el('<div class="sec"><h3>📖 Tự luận</h3></div>');
+      t.es.forEach(function(e){s4.appendChild(el('<details class="essay"><summary>'+e.q+'</summary><div class="ans"><span class="lab '+(/mẫu|Đoạn/.test(e.lb)?"dc":"gy")+'">'+e.lb+"</span>"+e.a+"</div></details>"))});sec.appendChild(s4)}
+    var ex=el('<div class="sec"><details class="ext"><summary>🚀 Mở rộng: '+t.t+"</summary><ul>"+t.ext.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul></details></div>");sec.appendChild(ex);
+    root.appendChild(sec)});
+  upd()}
+document.getElementById("reset").onclick=function(){build();window.scrollTo({top:0,behavior:"smooth"})};
+build();
+</script>
+</body>
+</html>

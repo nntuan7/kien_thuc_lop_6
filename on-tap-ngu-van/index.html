@@ -85,6 +85,27 @@ blockquote.read{margin:0 0 4px;background:#FFF1C9;border-left:5px solid var(--su
 textarea.w{width:100%;min-height:150px;border:2px solid var(--line);border-radius:14px;padding:12px;font:inherit}
 .chk{margin:10px 0 0;padding:0;list-style:none}.chk li{padding:4px 0}.chk .y::before{content:"✔ ";color:var(--ok)}.chk .n::before{content:"✘ ";color:var(--bad)}
 .cnt{font-weight:800;margin:8px 0}
+.poem{background:#FFF1C9;border-left:5px solid var(--sun);border-radius:14px;padding:14px 18px}
+.poem .ctl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.poem .ctl button{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:4px 14px;font-weight:800;font-size:14px}
+.poem .ctl button[aria-pressed=true]{background:var(--ink);color:#fff}
+.poem h4{margin:12px 0 4px;font-size:15px}.poem h4:first-of-type{margin-top:0}
+.ln{display:flex;flex-wrap:wrap;align-items:baseline;font-size:19px;line-height:2.2}
+.ln .ty{width:30px;font:800 12px var(--body);color:#fff;background:#999;border-radius:6px;text-align:center;margin-right:10px;align-self:center}
+.ln .ty.b{background:#7a4bd6}.ln .ty.l{background:#2F5BD3}
+.ln .w{padding:0 5px;border-radius:7px;position:relative;margin-right:2px}
+.ln .sep{display:none;color:#7a4bd6;font-weight:800;margin:0 5px}
+.ln .nh{display:none;margin-left:12px;font:700 13px var(--body);color:#7a4bd6;background:#fff;border-radius:99px;padding:0 10px}
+.poem.on-nhip .sep,.poem.on-nhip .nh{display:inline}
+.poem.on-van .w.v6{background:#FFB45E;font-weight:800}
+.poem.on-van .w.v8{background:#FF8FB5;font-weight:800}
+.poem.on-dem .w::after{content:attr(data-i);position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);font:700 10px var(--body);color:#5B5570}
+.poem.on-dem .ln{padding-bottom:10px}
+.leg{display:none;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin:6px 0 0}
+.poem.on-van .leg.v,.poem.on-nhip .leg.n{display:flex}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.pairs{margin:6px 0 0;font-size:14.5px;display:none}
+.poem.on-van .pairs{display:block}
 </style>
 </head>
 <body>
@@ -128,7 +149,7 @@ var T=[
 
 {id:"luc-bat",s:"van",ic:"🎋",t:"Thơ lục bát",ref:"Phần Đọc – hiểu",
  key:["<b>Thể thơ lục bát</b>: các dòng thơ <b>6 tiếng (lục)</b> và <b>8 tiếng (bát)</b> đan xen nhau.","<b>Vần</b>: tiếng cuối dòng lục vần với tiếng thứ <b>6</b> dòng bát; tiếng cuối dòng bát vần với tiếng thứ <b>6</b> dòng lục tiếp theo.","<b>Nhịp</b>: thường nhịp chẵn (2/2/2 ở dòng lục; 4/4 ở dòng bát).","Hình ảnh đặc sắc: chọn từ ngữ, hình ảnh nổi bật → nêu <b>vẻ đẹp / ý nghĩa</b>.","Biện pháp tu từ: <b>gọi tên</b> (so sánh, nhân hóa, ẩn dụ…) → <b>chỉ ra từ ngữ</b> → <b>tác dụng</b> (làm cho hình ảnh sinh động, gợi cảm…).","Giải thích chi tiết: hiểu <b>nghĩa đen</b> → nghĩa sâu xa → liên hệ ý chính. Bài học: <b>nhận thức</b> (hiểu ra điều gì) và <b>hành động</b> (em sẽ làm gì)."],
- read:"<b>Ngữ liệu 1 (ca dao):</b><br>Công cha như núi Thái Sơn<br>Nghĩa mẹ như nước trong nguồn chảy ra<br>Một lòng thờ mẹ kính cha<br>Cho tròn chữ hiếu mới là đạo con.<br><br><b>Ngữ liệu 2 (ca dao):</b><br>Ai ơi bưng bát cơm đầy<br>Dẻo thơm một hạt đắng cay muôn phần.",
+  poem:1,
  mc:[
  {q:"Bài ca dao 1 được viết theo thể thơ nào?",o:["Thơ bốn chữ","Thơ năm chữ","Thơ lục bát","Thơ tự do"],a:2,e:"Các dòng lần lượt có 6, 8, 6, 8 tiếng: lục bát."},
  {q:"Dấu hiệu nhận biết thể thơ lục bát là",o:["Các dòng đều có 7 tiếng","Dòng 6 tiếng xen kẽ dòng 8 tiếng","Không gieo vần","Mỗi khổ có 5 dòng"],a:1,e:"Lục bát: 6 tiếng – 8 tiếng đan xen, gieo vần theo quy tắc."},
@@ -185,6 +206,29 @@ var total=0,done=0,okc=0,state={};
 function norm(s){return s.toString().trim().toLowerCase().replace(/\s+/g,"").replace(/,/g,".")}
 function bump(ok,key){ if(state[key])return false; state[key]=1; done++; if(ok)okc++; upd(); return true}
 function upd(){document.getElementById("pTxt").textContent=done+"/"+total+" câu";document.getElementById("pOk").textContent="✔ "+okc;document.getElementById("pFill").style.width=(total?done*100/total:0)+"%"}
+
+var POEMS=[
+ {h:"Ngữ liệu 1 (ca dao)",L:[[["Công","cha"],["như","núi"],["Thái","Sơn"]],[["Nghĩa","mẹ","như","nước"],["trong","nguồn","chảy","ra"]],[["Một","lòng"],["thờ","mẹ"],["kính","cha"]],[["Cho","tròn","chữ","hiếu"],["mới","là","đạo","con"]]],
+  pairs:"<b>Cách gieo vần:</b> <b>Sơn</b> (tiếng 6, câu lục) ↔ <b>nguồn</b> (tiếng 6, câu bát) · <b>ra</b> (tiếng 8, câu bát) ↔ <b>cha</b> (tiếng 6, câu lục kế tiếp) · <b>cha</b> ↔ <b>là</b> (tiếng 6, câu bát) · <b>con</b> (tiếng 8) vần với tiếng 6 của câu lục kế tiếp (ở khổ sau)."},
+ {h:"Ngữ liệu 2 (ca dao)",L:[[["Ai","ơi"],["bưng","bát"],["cơm","đầy"]],[["Dẻo","thơm","một","hạt"],["đắng","cay","muôn","phần"]]],
+  pairs:"<b>Cách gieo vần:</b> <b>đầy</b> (tiếng 6, câu lục) ↔ <b>cay</b> (tiếng 6, câu bát) · <b>phần</b> (tiếng 8) vần với tiếng 6 của câu lục kế tiếp."}
+];
+function poem(){
+  var box=el('<div class="sec"><div class="poem on-van on-nhip"><div class="ctl"><button data-k="van" aria-pressed="true">🎨 Tô vần</button><button data-k="nhip" aria-pressed="true">〰️ Ngắt nhịp</button><button data-k="dem" aria-pressed="false">🔢 Đếm tiếng</button></div></div></div>');
+  var P=box.firstChild;
+  POEMS.forEach(function(p){
+    P.appendChild(el("<h4>"+p.h+"</h4>"));
+    p.L.forEach(function(g){var n=0,bat=g.reduce(function(a,x){return a+x.length},0)===8;
+      var ln=el('<div class="ln"><span class="ty '+(bat?"b":"l")+'">'+(bat?"Bát":"Lục")+"</span></div>");
+      g.forEach(function(grp,gi){grp.forEach(function(w){n++;var c="w"+(n===6?" v6":"")+(bat&&n===8?" v8":"");var sp=el('<span class="'+c+'" data-i="'+n+'">'+w+"</span>");ln.appendChild(sp)});
+        if(gi<g.length-1)ln.appendChild(el('<span class="sep">/</span>'))});
+      ln.appendChild(el('<span class="nh">nhịp '+g.map(function(x){return x.length}).join("/")+"</span>"));
+      P.appendChild(ln)});
+    P.appendChild(el('<div class="pairs">'+p.pairs+"</div>"))});
+  P.appendChild(el('<div class="leg v"><span><i style="background:#FFB45E"></i>Tiếng thứ 6 (gieo vần)</span><span><i style="background:#FF8FB5"></i>Tiếng thứ 8 câu bát (vần xuống câu lục kế tiếp)</span></div>'));
+  P.appendChild(el('<div class="leg n"><span><b style="color:#7a4bd6">/</b> chỗ ngắt nhịp · câu lục thường nhịp 2/2/2 · câu bát thường nhịp 4/4</span></div>'));
+  P.querySelectorAll(".ctl button").forEach(function(b){b.onclick=function(){var on=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",on);P.classList.toggle("on-"+b.dataset.k,on)}});
+  return box}
 function wc(s){return s.trim()?s.trim().split(/\s+/).length:0}
 function writer(){
   var d=el('<div class="sec"><h3>🔎 Công cụ kiểm tra đoạn văn <small style="font-weight:600;color:#5B5570">(chỉ kiểm tra hình thức, không chấm nội dung)</small></h3><textarea class="w" placeholder="Dán đoạn văn của em vào đây..."></textarea><div class="cnt"></div><ul class="chk"></ul></div>');
@@ -204,6 +248,7 @@ function build(){
     sec.appendChild(el('<div class="sec"><h3>📝 Trọng tâm cần nhớ</h3><ul class="key">'+t.key.map(function(k){return"<li>"+k+"</li>"}).join("")+"</ul></div>"));
     if(t.read)sec.appendChild(el('<div class="sec"><blockquote class="read">'+t.read+'</blockquote></div>'));
     if(t.tool)sec.appendChild(writer());
+    if(t.poem)sec.appendChild(poem());
     if(t.mc){var s1=el('<div class="sec"><h3>✅ Trắc nghiệm</h3></div>');
       t.mc.forEach(function(m,i){total++;var key=t.id+"m"+i;
         var q=el('<div class="q"><p class="qt"><i>Câu '+(i+1)+'.</i> '+m.q+'</p><div class="opts"></div><div class="fb"></div></div>');

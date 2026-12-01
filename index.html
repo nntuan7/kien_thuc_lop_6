@@ -53,6 +53,8 @@ main{padding:48px 24px 72px}
 .c-nv{--c:#7a4bd6;--bgc:linear-gradient(135deg,#1D1B33,#7a4bd6)}
 .c-vt{--c:#7a4bd6;--bgc:linear-gradient(135deg,#060a1c,#2a3566 60%,#7a4bd6)}
 
+.pg{font-size:14px;font-weight:800;color:var(--c);background:#F1EEF7;border-radius:12px;padding:6px 12px}
+.pg .tk{height:6px;background:#E3DDF0;border-radius:9px;margin-top:5px;overflow:hidden}.pg .tk i{display:block;height:100%;background:var(--c)}
 .note{margin-top:40px;background:var(--sun);border-radius:24px;padding:24px 28px;display:flex;gap:16px;align-items:center}
 .note b{font-family:var(--display);font-size:22px}
 .note span{font-size:16px}
@@ -73,7 +75,7 @@ footer{padding:28px 24px 40px;text-align:center;color:var(--muted);font-size:14p
 <main>
   <div class="wrap">
     <div class="grid">
-      <a class="card c-nv" href="on-tap-ngu-van/">
+      <a class="card c-nv" href="on-tap-ngu-van/" data-prog="ngu-van">
         <div class="thumb"><span class="big" aria-hidden="true">📖</span><span class="sub" aria-hidden="true">6 · 8 · 6 · 8</span></div>
         <div class="body">
           <span class="subject">NGỮ VĂN 6</span>
@@ -84,7 +86,7 @@ footer{padding:28px 24px 40px;text-align:center;color:var(--muted);font-size:14p
         </div>
       </a>
 
-      <a class="card c-sd" href="on-tap-su-dia/">
+      <a class="card c-sd" href="on-tap-su-dia/" data-prog="su-dia">
         <div class="thumb"><span class="big" aria-hidden="true">🏛️</span><span class="sub" aria-hidden="true">SỬ · ĐỊA</span></div>
         <div class="body">
           <span class="subject">LỊCH SỬ &amp; ĐỊA LÍ 6</span>
@@ -148,5 +150,14 @@ footer{padding:28px 24px 40px;text-align:center;color:var(--muted);font-size:14p
 </main>
 
 <footer>Kiến thức lớp 6 · Bài học tương tác tự làm</footer>
+<script>
+document.querySelectorAll("[data-prog]").forEach(function(a){
+  try{var v=JSON.parse(localStorage.getItem("kien_thuc_lop_6:"+a.dataset.prog+"#sum")||"null");
+    if(!v||!v.d)return;
+    var d=document.createElement("div");d.className="pg";
+    d.innerHTML="Đã làm "+v.d+"/"+v.t+" câu · đúng "+v.k+'<div class="tk"><i style="width:'+Math.round(v.d*100/v.t)+'%"></i></div>';
+    a.querySelector(".go").before(d)}catch(e){}
+});
+</script>
 </body>
 </html>

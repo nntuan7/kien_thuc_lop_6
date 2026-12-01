@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lịch thi cuối học kì I – Lớp 6 (buổi chiều)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8EC;--ink:#1D1B33;--muted:#5B5570;--line:#EADFCB;--sun:#FFC83D;--blue:#2F5BD3;--red:#D93A3A;--green:#1b8f6a;
+--display:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;--body:"Be Vietnam Pro",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.5}
+.home{position:absolute;top:12px;right:14px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:14px;text-decoration:none;border:1px solid rgba(255,255,255,.3)}
+header{background:var(--ink);color:var(--bg);padding:48px 20px 40px}
+.wrap{max-width:920px;margin:0 auto}
+.tag{display:inline-block;background:var(--sun);color:var(--ink);font-weight:800;font-size:13px;padding:5px 13px;border-radius:999px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(32px,6vw,54px);line-height:1.08;margin:14px 0 8px}
+h1 span{color:var(--sun)}
+header p{margin:0;color:#DCD7EA;font-size:17px}
+.next{margin:-26px auto 0;max-width:920px;padding:0 20px;position:relative}
+.next .box{background:var(--sun);border-radius:22px;padding:18px 24px;display:flex;gap:16px;align-items:center;box-shadow:0 10px 26px rgba(29,27,51,.15)}
+.next .ico{font-size:38px}
+.next b{font-family:var(--display);font-size:22px;display:block;line-height:1.2}
+main{padding:28px 20px 56px}
+.day{background:#fff;border:2px solid var(--line);border-radius:22px;padding:20px 22px;margin-bottom:16px}
+.day.today{border-color:var(--red);box-shadow:0 0 0 4px rgba(217,58,58,.12)}
+.day.past{opacity:.55}
+.dh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin-bottom:10px}
+.dh h2{margin:0;font-family:var(--display);font-size:24px}
+.dh .date{font-weight:800;color:var(--blue)}
+.badge{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;color:#fff;background:var(--red)}
+.exam{display:grid;grid-template-columns:1fr auto auto;gap:6px 18px;align-items:center;padding:10px 0;border-top:1px dashed var(--line)}
+.exam:first-of-type{border-top:0}
+.exam .sub{font-weight:800;font-size:19px}
+.exam .t{font-weight:700;color:var(--blue);font-family:ui-monospace,Menlo,monospace}
+.exam .d{font-size:14px;color:var(--muted);background:#F1EEF7;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.present{margin-top:10px;background:#E8F7EF;color:#12684d;border-radius:14px;padding:10px 14px;font-weight:600;font-size:15px}
+.info{background:#F1EEF7;border-radius:14px;padding:12px 16px;color:var(--ink);font-size:16px}
+.info.rest{background:#E6EBFA}
+.info.spare{background:#FFF1E3}
+.list{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.list span{background:#E6EBFA;border-radius:999px;padding:5px 14px;font-weight:700;font-size:15px}
+.notes{margin-top:24px;background:#fff;border:2px solid var(--line);border-radius:22px;padding:20px 24px}
+.notes h3{margin:0 0 8px;font-family:var(--display);font-size:22px}
+.notes ul{margin:0;padding-left:20px;color:var(--muted)}
+.notes li{margin:4px 0}
+@media(max-width:560px){.exam{grid-template-columns:1fr}.exam .d{justify-self:start}}
+</style>
+</head>
+<body>
+<header>
+  <a class="home" href="../">🏠 Trang chủ</a>
+  <div class="wrap">
+    <span class="tag">LỚP 6 · HỌC BUỔI CHIỀU</span>
+    <h1>Lịch thi <span>cuối học kì I</span></h1>
+    <p>Từ 14/12/2026 đến 26/12/2026 · Giờ làm bài tính từ lúc phát đề</p>
+  </div>
+</header>
+
+<div class="next" id="nextWrap" hidden>
+  <div class="box"><span class="ico" id="nIco">⏰</span><div><span id="nLbl" style="font-weight:600;font-size:14px"></span><b id="nTxt"></b></div></div>
+</div>
+
+<main><div class="wrap" id="days">
+
+  <section class="day" data-date="2026-12-14">
+    <div class="dh"><h2>Thứ Hai</h2><span class="date">14/12/2026</span></div>
+    <div class="info">Học sinh đi học và tham gia bán trú bình thường (sáng và chiều).</div>
+  </section>
+
+  <section class="day" data-date="2026-12-15">
+    <div class="dh"><h2>Thứ Ba</h2><span class="date">15/12/2026</span><span class="badge">THI</span></div>
+    <div class="exam"><span class="sub">📐 Toán</span><span class="t">13g30 – 15g00</span><span class="d">90 phút</span></div>
+    <div class="exam"><span class="sub">⚖️ Giáo dục công dân</span><span class="t">15g30 – 16g15</span><span class="d">45 phút</span></div>
+    <div class="present">🕐 Có mặt – ra về: 13g00 – 16g20</div>
+  </section>
+
+  <section class="day" data-date="2026-12-16">
+    <div class="dh"><h2>Thứ Tư</h2><span class="date">16/12/2026</span><span class="badge">THI</span></div>
+    <div class="exam"><span class="sub">📖 Ngữ văn</span><span class="t">13g30 – 15g00</span><span class="d">90 phút</span></div>
+    <div class="exam"><span class="sub">🔬 Khoa học tự nhiên</span><span class="t">15g30 – 16g30</span><span class="d">60 phút</span></div>
+    <div class="present">🕐 Có mặt – ra về: 13g00 – 16g35</div>
+  </section>
+
+  <section class="day" data-date="2026-12-17">
+    <div class="dh"><h2>Thứ Năm</h2><span class="date">17/12/2026</span></div>
+    <div class="info rest">📚 Học sinh nghỉ ở nhà ôn tập, tự học qua LMS. Giáo viên dạy theo thời khóa biểu bằng hình thức thảo luận, giao việc trên LMS.</div>
+  </section>
+
+  <section class="day" data-date="2026-12-18">
+    <div class="dh"><h2>Thứ Sáu</h2><span class="date">18/12/2026</span><span class="badge">THI</span></div>
+    <div class="exam"><span class="sub">🇬🇧 Tiếng Anh</span><span class="t">13g30 – 14g30</span><span class="d">60 phút</span></div>
+    <div class="exam"><span class="sub">🌏 Lịch sử và Địa lí</span><span class="t">15g00 – 16g00</span><span class="d">60 phút</span></div>
+    <div class="present">🕐 Có mặt – ra về: 13g00 – 16g05</div>
+  </section>
+
+  <section class="day" data-date="2026-12-19">
+    <div class="dh"><h2>Thứ Bảy</h2><span class="date">19/12/2026</span></div>
+    <div class="info spare">🛟 Dự phòng. Chỉ đi học khi có sự cố hoặc điều chỉnh lịch (nhà trường sẽ thông báo).</div>
+  </section>
+
+  <section class="day" data-date="2026-12-21">
+    <div class="dh"><h2>Thứ Hai</h2><span class="date">21/12/2026</span><span class="badge">THI</span></div>
+    <div class="exam"><span class="sub">🛠️ Công nghệ</span><span class="t">Theo giờ tiết 1</span><span class="d">45 phút</span></div>
+    <div class="present">Làm bài ở tiết 1 của buổi học. Giáo viên dạy tiết 1 của lớp coi kiểm tra.</div>
+  </section>
+
+  <section class="day" data-date="2026-12-21" data-end="2026-12-26" data-range="1">
+    <div class="dh"><h2>21/12 – 26/12/2026</h2><span class="badge" style="background:var(--blue)">THEO TKB</span></div>
+    <div class="list"><span>💻 Tin học (thi trên máy tính)</span><span>🏃 Giáo dục thể chất</span><span>🎨 Nghệ thuật (Âm nhạc, Mĩ thuật)</span><span>🧭 HĐTN, Hướng nghiệp</span><span>🏞️ Nội dung GDĐP</span></div>
+    <div class="info">Kiểm tra trong tiết học theo thời khóa biểu, theo Phụ lục Quy chế. Giáo viên bộ môn tổ chức, <b>không quá 2 môn/ngày</b> cho mỗi học sinh.</div>
+  </section>
+
+  <div class="notes">
+    <h3>📝 Nhắc nhở</h3>
+    <ul>
+      <li>Lớp 6 và 7 thi buổi chiều; lớp 8 và 9 thi buổi sáng.</li>
+      <li>Có mặt đúng giờ ghi ở từng ngày, mang đủ bút, thước, dụng cụ cần thiết.</li>
+      <li>Ngày 17/12 ở nhà ôn tập và học qua LMS.</li>
+      <li>Nếu có thay đổi, nhà trường sẽ thông báo; ngày 19/12 là ngày dự phòng.</li>
+    </ul>
+  </div>
+</div></main>
+
+<script>
+(function(){
+  var exams=[
+    ["2026-12-15T13:30","Toán","📐"],["2026-12-15T15:30","Giáo dục công dân","⚖️"],
+    ["2026-12-16T13:30","Ngữ văn","📖"],["2026-12-16T15:30","Khoa học tự nhiên","🔬"],
+    ["2026-12-18T13:30","Tiếng Anh","🇬🇧"],["2026-12-18T15:00","Lịch sử và Địa lí","🌏"],
+    ["2026-12-21T07:00","Công nghệ (tiết 1)","🛠️"]
+  ];
+  var now=new Date(), pad=function(n){return n<10?"0"+n:n};
+  var today=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
+  document.querySelectorAll(".day").forEach(function(d){
+    var s=d.dataset.date,e=d.dataset.end||s;
+    if(today>=s&&today<=e)d.classList.add("today");else if(today>e)d.classList.add("past");
+  });
+  var nx=exams.filter(function(x){return new Date(x[0]+":00+07:00")>now})[0];
+  var w=document.getElementById("nextWrap");
+  if(nx){
+    var ms=new Date(nx[0]+":00+07:00")-now, days=Math.floor(ms/864e5), hrs=Math.floor(ms%864e5/36e5);
+    document.getElementById("nIco").textContent=nx[2];
+    document.getElementById("nLbl").textContent="Môn thi tiếp theo";
+    document.getElementById("nTxt").textContent=nx[1]+" · còn "+(days>0?days+" ngày ":"")+hrs+" giờ";
+    w.hidden=false;
+  }
+})();
+</script>
+</body>
+</html>

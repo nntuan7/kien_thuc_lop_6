@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập học kì I – Lịch sử &amp; Địa lí 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFF8EC;--ink:#1D1B33;--muted:#5B5570;--line:#EADFCB;--sun:#FFC83D;--blue:#2F5BD3;--ok:#1b8f6a;--bad:#D93A3A;
+--dia:#1b8f6a;--su:#B5651D;
+--display:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;--body:"Be Vietnam Pro",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+header{background:var(--ink);color:var(--bg);padding:44px 0 56px;position:relative}
+.home{position:absolute;top:12px;right:14px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:14px;text-decoration:none;border:1px solid rgba(255,255,255,.3)}
+.tag{display:inline-block;background:var(--sun);color:var(--ink);font-weight:800;font-size:13px;padding:5px 13px;border-radius:999px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(32px,6vw,54px);line-height:1.08;margin:14px 0 8px}
+h1 span{color:var(--sun)}
+header p{margin:0;color:#DCD7EA;font-size:17px;max-width:620px}
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,248,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{padding:10px 18px}
+.prog{display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px}
+.track{flex:1;height:10px;background:#EADFCB;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--ok));transition:width .3s}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:2px solid var(--line);background:#fff;border-radius:999px;padding:5px 13px;font-weight:700;font-size:14px;text-decoration:none;color:var(--ink)}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.dia{border-color:var(--dia)}.chip.su{border-color:var(--su)}
+.chip.on.dia{background:var(--dia)}.chip.on.su{background:var(--su)}
+.note{margin:22px 0 0;background:var(--sun);border-radius:18px;padding:14px 18px;font-size:15px}
+.topic{background:#fff;border:2px solid var(--line);border-radius:26px;margin:22px 0;overflow:hidden;scroll-margin-top:96px}
+.topic>h2{margin:0;padding:16px 22px;font-family:var(--display);font-size:26px;color:#fff;display:flex;align-items:center;gap:10px}
+.topic.dia>h2{background:var(--dia)}.topic.su>h2{background:var(--su)}
+.topic>h2 small{font-family:var(--body);font-weight:700;font-size:12px;background:rgba(255,255,255,.22);padding:3px 10px;border-radius:99px;margin-left:auto;white-space:nowrap}
+.sec{padding:18px 22px;border-top:1px dashed var(--line)}
+.sec:first-of-type{border-top:0}
+.sec h3{margin:0 0 10px;font-family:var(--display);font-size:20px}
+.key{margin:0;padding-left:20px}.key li{margin:6px 0}
+.key b{color:var(--blue)}
+.q{margin:0 0 18px;padding-bottom:16px;border-bottom:1px dotted var(--line)}
+.q:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.qt{font-weight:700;margin:0 0 8px}
+.qt i{font-style:normal;color:var(--blue);margin-right:4px}
+.opts{display:grid;gap:7px}
+.opt{text-align:left;background:#F7F3EA;border:2px solid transparent;border-radius:12px;padding:9px 14px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.ok{background:#DDF4E8;border-color:var(--ok)}
+.opt.bad{background:#FCE0E0;border-color:var(--bad)}
+.opt:disabled{cursor:default}
+.fb{margin-top:8px;font-size:14.5px;border-radius:12px;padding:8px 12px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#E8F7EF;color:#12684d}.fb.bad{background:#FDECEC;color:#9a2a2a}
+.tf{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center;padding:8px 0;border-top:1px dotted var(--line)}
+.tf .btns{display:flex;gap:6px}
+.tf button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:4px 12px;font-weight:800}
+.tf button.ok{background:#DDF4E8;border-color:var(--ok)}.tf button.bad{background:#FCE0E0;border-color:var(--bad)}
+.tf .fb{grid-column:1/-1;margin-top:0}
+.sa{display:flex;gap:8px;flex-wrap:wrap}
+.sa input{border:2px solid var(--line);border-radius:10px;padding:8px 12px;font:inherit;width:140px}
+.sa button{border:0;background:var(--ink);color:#fff;border-radius:10px;padding:8px 16px;font-weight:800}
+.essay summary{cursor:pointer;font-weight:700;list-style:none;display:flex;gap:8px;align-items:flex-start}
+.essay summary::before{content:"▸";color:var(--blue);transition:transform .15s}
+.essay[open] summary::before{transform:rotate(90deg)}
+.essay{margin:0 0 10px;background:#F7F3EA;border-radius:14px;padding:12px 16px}
+.essay .ans{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:15.5px}
+.essay .ans ul{margin:4px 0 0;padding-left:20px}
+.lab{display:inline-block;font-size:12px;font-weight:800;border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.lab.dc{background:#DDF4E8;color:#12684d}.lab.gy{background:#FFF1C9;color:#7a5a00}
+details.ext{background:linear-gradient(135deg,#EEF1FF,#F6EEFF);border-radius:18px;margin:0;padding:14px 18px}
+details.ext summary{cursor:pointer;font-family:var(--display);font-size:19px;font-weight:800;color:#4a3bb0}
+details.ext ul{margin:10px 0 0;padding-left:20px}details.ext li{margin:6px 0}
+.mini{margin-top:10px;background:#fff;border-radius:12px;padding:8px 14px;font-weight:600;font-size:15px}
+.hide{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:24px 18px 48px}
+.reset{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:6px 16px;font-weight:800;margin:0 auto;display:block}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><a class="home" href="../">🏠 Trang chủ</a>
+  <div class="wrap">
+    <span class="tag">LỚP 6 · NĂM HỌC 2026–2027</span>
+    <h1>Ôn tập <span>Lịch sử &amp; Địa lí</span></h1>
+    <p>Trọng tâm học kì I chia theo 8 chủ đề: tóm tắt, câu luyện tập có chấm điểm, tự luận có đáp án và phần mở rộng.</p>
+  </div>
+</header>
+
+<div class="bar"><div class="wrap">
+  <div class="prog"><span id="pTxt">0/0</span><div class="track"><div class="fill" id="pFill"></div></div><span id="pOk">✔ 0</span></div>
+  <div class="chips" id="chips"></div>
+</div></div>
+
+<main class="wrap">
+  <div class="note">📌 <b>Lưu ý của đề cương:</b> đề cương không bao gồm điểm tuyệt đối. Cần đọc thêm SGK <b>Địa lí bài 11, 12, 13, 14</b> và <b>Lịch sử bài 9, 10, 11</b>. Phần <b>mở rộng</b> (khung tím) là kiến thức thêm, không bắt buộc.</div>
+  <div id="topics"></div>
+  <button class="reset" id="reset">↺ Làm lại tất cả</button>
+</main>
+<footer>Câu trắc nghiệm nhiều lựa chọn và tự luận lấy từ đề cương. Câu đúng/sai và trả lời ngắn do mình soạn thêm để luyện (đề cương chỉ nêu bài và mục).</footer>
+
+<script>
+var T=[
+{id:"noi-ngoai",s:"dia",ic:"🌋",t:"Nội lực & ngoại lực",ref:"Địa lí",
+ key:["<b>Nội lực</b>: lực sinh ra từ <b>bên trong</b> Trái Đất, nguồn năng lượng chủ yếu là năng lượng trong lòng Trái Đất.","Nội lực gây ra: <b>núi lửa, động đất, đứt gãy, uốn nếp</b>, làm bề mặt Trái Đất thêm gồ ghề.","<b>Ngoại lực</b>: lực sinh ra từ <b>bên ngoài</b>, trên bề mặt Trái Đất (nhờ nhiệt Mặt Trời, gió, mưa, nước chảy, sóng biển...).","Ngoại lực làm đá bị phá hủy, vận chuyển và bồi đắp, tạo ra địa hình như <b>hang động caxtơ</b>, thung lũng sông, bãi bồi.","Nội lực và ngoại lực <b>tác động đối nghịch nhau</b> nhưng diễn ra đồng thời, tạo nên bề mặt Trái Đất."],
+ mc:[
+ {q:"Nguồn năng lượng sinh ra nội lực chủ yếu là năng lượng",o:["Bức xạ của Mặt Trời","trong lòng Trái Đất","Sức gió và nước chảy","Hoạt động của con người"],a:1,e:"Nội lực sinh ra từ bên trong, chủ yếu là năng lượng trong lòng Trái Đất."},
+ {q:"Dạng địa hình nào sau đây được hình thành do quá trình ngoại lực?",o:["Núi lửa","Dãy núi uốn nếp","Hang động caxtơ","Đứt gãy sâu"],a:2,e:"Hang động caxtơ do nước mưa, nước ngầm hòa tan đá vôi: đó là tác động của ngoại lực."},
+ {q:"Hiện tượng nào sau đây là do tác động của nội lực?",o:["Đứt gãy","Gió thổi mòn đá","Sóng biển đánh vào bờ","Nước chảy bào mòn bờ sông"],a:0,e:"Đứt gãy là do nội lực làm vỏ Trái Đất nứt gãy; các hiện tượng còn lại là ngoại lực."}],
+ ext:["Ngoại lực gồm 2 nhóm quá trình chính: <b>phong hóa</b> (làm đá vỡ vụn, biến đổi) và <b>xâm thực</b> (nước, gió cuốn đi vật liệu), sau đó vật liệu được <b>bồi tụ</b> ở nơi khác.","<b>Hang Sơn Đoòng</b> (Quảng Bình) là hang động lớn nhất thế giới, một ví dụ nổi tiếng về địa hình caxtơ ở Việt Nam.","Mẹo nhớ: <b>N</b>ội lực = <b>N</b>ổi lên, nứt gãy (từ trong ra). <b>N</b>goại lực = <b>N</b>goài mặt, bào mòn."]},
+
+{id:"dong-dat",s:"dia",ic:"🌐",t:"Động đất & núi lửa",ref:"Địa lí",
+ key:["<b>Động đất</b>: những rung chuyển đột ngột, mạnh mẽ của vỏ Trái Đất.","<b>Nguyên nhân</b>: hoạt động của núi lửa, sự dịch chuyển của các mảng kiến tạo, đứt gãy trong vỏ Trái Đất.","<b>Hậu quả</b>: làm đổ nhà cửa, công trình xây dựng, gây thiệt hại lớn về người và tài sản.","Động đất <b>nhẹ</b> khoảng <b>4 – 4,9 độ Rích-te</b>.","Đông Nam Á: <b>In-đô-nê-xi-a</b> chịu ảnh hưởng nhiều nhất của động đất và núi lửa."],
+ mc:[
+ {q:"Quốc gia Đông Nam Á nào sau đây chịu ảnh hưởng nhiều nhất của động đất và núi lửa?",o:["Lào","Cam-pu-chia","In-đô-nê-xi-a","Thái Lan"],a:2,e:"In-đô-nê-xi-a nằm trên Vành đai lửa Thái Bình Dương, nơi các mảng kiến tạo tiếp xúc nhau."},
+ {q:"Dấu hiệu nào sau đây KHÔNG phải là dấu hiệu trước khi động đất xảy ra?",o:["Động vật hoảng loạn, bỏ chạy","Mực nước giếng thay đổi đột ngột","Cây cối nghiêng về hướng Tây","Nghe tiếng ầm ì từ lòng đất"],a:2,e:"Cây cối nghiêng về hướng Tây không phải dấu hiệu báo động đất."},
+ {q:"Động đất nhẹ khoảng mấy độ Rích-te?",o:["Dưới 3 độ","4 – 4,9 độ","6 – 6,9 độ","Trên 8 độ"],a:1,e:"Theo đề cương, động đất nhẹ khoảng 4 – 4,9 độ Rích-te."}],
+ sa:[{q:"Động đất \"nhẹ\" bắt đầu từ mấy độ Rích-te? (ghi số)",a:["4"],e:"Từ 4 đến 4,9 độ Rích-te."}],
+ es:[{q:"Câu 5. Động đất là gì? Nguyên nhân, hậu quả của động đất?",dc:1,a:"<ul><li>Động đất là những rung chuyển đột ngột mạnh mẽ của vỏ Trái Đất.</li><li><b>Nguyên nhân:</b> do hoạt động của núi lửa, sự dịch chuyển của các mảng kiến tạo, đứt gãy trong vỏ Trái Đất.</li><li><b>Hậu quả:</b> làm đổ nhà cửa, các công trình xây dựng, gây thiệt hại lớn về người và tài sản…</li></ul>"},
+  {q:"Câu 7. Nếu trong lớp học mà có động đất xảy ra, em sẽ làm gì để bảo vệ mình?",dc:0,a:"<ul><li>Giữ bình tĩnh, <b>cúi thấp người, chui xuống gầm bàn</b> chắc chắn, dùng tay bảo vệ đầu và cổ, giữ chặt chân bàn.</li><li>Tránh xa cửa kính, tủ, kệ cao, đèn quạt treo.</li><li>Khi hết rung, <b>theo hướng dẫn của thầy cô</b>, đi có trật tự ra sân/bãi đất trống, không chen lấn, không dùng thang máy.</li></ul>"}],
+ ext:["Quy tắc an toàn quốc tế: <b>Cúi – Nấp – Giữ</b> (Drop – Cover – Hold on).","<b>Vành đai lửa Thái Bình Dương</b> là nơi tập trung phần lớn động đất và núi lửa của thế giới.","Núi lửa phun trào còn để lại <b>tro bụi màu mỡ</b>, nên nhiều vùng đất bazan rất tốt cho trồng cây (như Tây Nguyên của Việt Nam)."]},
+
+{id:"khoang-san",s:"dia",ic:"⛏️",t:"Khoáng sản",ref:"Địa lí",
+ key:["<b>Khoáng sản</b>: khoáng vật và đá có ích trong tự nhiên được con người khai thác và sử dụng.","Đa số khoáng sản tồn tại ở trạng thái <b>rắn</b> (một số lỏng như dầu mỏ, khí như khí đốt).","<b>3 nhóm</b>: năng lượng (than đá, dầu mỏ, khí đốt…); kim loại (sắt, đồng, chì…); phi kim loại (đá vôi, muối mỏ, thạch anh…).","Khoáng sản <b>không tái tạo</b>, cần khai thác và sử dụng tiết kiệm, hợp lí."],
+ mc:[{q:"Đa số khoáng sản tồn tại ở trạng thái nào sau đây?",o:["Lỏng","Khí","Rắn","Hơi"],a:2,e:"Đa số khoáng sản ở thể rắn (than, sắt, đồng, đá vôi…)."}],
+ es:[{q:"Câu 6. Khoáng sản là gì? Kể tên 3 nhóm khoáng sản và cho ví dụ?",dc:1,a:"<ul><li>Khoáng sản là khoáng vật và đá có ích trong tự nhiên được con người khai thác và sử dụng.</li><li><b>Năng lượng:</b> than đá, dầu mỏ, khí đốt…</li><li><b>Kim loại:</b> sắt, đồng, chì…</li><li><b>Phi kim loại:</b> đá vôi, muối mỏ, thạch anh…</li></ul>"},
+  {q:"Câu 8. Hãy kể tên một số vật dụng hàng ngày em thường sử dụng được làm từ khoáng sản?",dc:0,a:"<ul><li>Dao, kéo, nồi, đinh, khung xe: làm từ <b>sắt</b>.</li><li>Dây điện: <b>đồng</b>; xoong, khung cửa: <b>nhôm</b>.</li><li>Kính, ly thủy tinh: từ cát <b>thạch anh</b>; nhà cửa: <b>xi măng</b> từ đá vôi.</li><li>Muối ăn: <b>muối mỏ</b>; ruột bút chì: <b>than chì</b>; xăng, nhựa: từ <b>dầu mỏ</b>.</li></ul>"}],
+ ext:["Việt Nam: <b>than</b> ở Quảng Ninh, <b>bô-xít</b> ở Tây Nguyên, <b>dầu khí</b> ở thềm lục địa phía Nam.","Muốn tiết kiệm khoáng sản: <b>tái chế</b> kim loại, giấy, nhựa; dùng lại đồ cũ.","Câu hỏi nhỏ: điện thoại của em có những khoáng sản nào? (Gợi ý: đồng, vàng, li-thi, thạch anh trong màn hình, thiếc...)."]},
+
+{id:"dia-hinh",s:"dia",ic:"⛰️",t:"Các dạng địa hình chính",ref:"Địa lí · Bài 13 mục 1",
+ key:["<b>Núi</b>: nhô cao rõ rệt, độ cao tuyệt đối thường <b>trên 500 m</b>. Núi <b>trẻ</b>: đỉnh nhọn, sườn dốc; núi <b>già</b>: đỉnh tròn, sườn thoải.","<b>Đồi</b>: nhô cao, đỉnh tròn, sườn thoải, độ cao tương đối không quá 200 m.","<b>Cao nguyên</b>: độ cao tuyệt đối thường <b>trên 500 m</b>, bề mặt tương đối bằng phẳng, sườn dốc.","<b>Đồng bằng</b>: độ cao tuyệt đối thường <b>dưới 200 m</b>, bề mặt bằng phẳng hoặc gợn sóng.","<b>Độ cao tuyệt đối</b> tính từ mực nước biển; <b>độ cao tương đối</b> tính từ chân đến đỉnh."],
+ mc:[{q:"Đồng bằng có độ cao tuyệt đối thường",o:["dưới 200 m","từ 200 – 500 m","trên 500 m","trên 1000 m"],a:0,e:"Đồng bằng thường dưới 200 m, bề mặt bằng phẳng."},
+ {q:"Núi trẻ là núi có đặc điểm nào sau đây?",o:["Đỉnh tròn, sườn thoải","Đỉnh nhọn, sườn dốc","Đỉnh bằng phẳng, sườn thoải","Đỉnh tròn, sườn dốc"],a:1,e:"Núi trẻ mới hình thành nên chưa bị bào mòn nhiều: đỉnh nhọn, sườn dốc."},
+ {q:"Cao nguyên là dạng địa hình có độ cao tuyệt đối thường trên",o:["200 m","300 m","500 m","1000 m"],a:2,e:"Cao nguyên thường trên 500 m, bề mặt tương đối bằng phẳng."}],
+ tf:[{q:"Địa hình bề mặt Trái Đất (Bài 13, mục 1)",it:[["Núi là dạng địa hình nhô cao rõ rệt, độ cao tuyệt đối thường trên 500 m.",1,"Đúng."],["Đồi có đỉnh tròn, sườn thoải, độ cao tương đối không quá 200 m.",1,"Đúng."],["Cao nguyên có bề mặt rất gồ ghề, nhiều đỉnh nhọn.",0,"Sai: bề mặt cao nguyên tương đối bằng phẳng."],["Đồng bằng có độ cao tuyệt đối thường trên 500 m.",0,"Sai: đồng bằng thường dưới 200 m."]]}],
+ sa:[{q:"Cao nguyên có độ cao tuyệt đối thường trên bao nhiêu mét? (ghi số)",a:["500"],e:"Trên 500 m."},{q:"Đồng bằng thường có độ cao tuyệt đối dưới bao nhiêu mét? (ghi số)",a:["200"],e:"Dưới 200 m."}],
+ ext:["Núi cao nhất Việt Nam: <b>Phan-xi-păng</b> (hơn 3.100 m). Núi cao nhất thế giới: <b>Ê-vơ-rét</b> (khoảng 8.849 m).","Phân loại núi theo độ cao: <b>thấp</b> (dưới 1000 m), <b>trung bình</b> (1000 – 2000 m), <b>cao</b> (trên 2000 m).","Việt Nam có <b>cao nguyên</b> Tây Nguyên (Kon Tum, Plây Ku, Đắk Lắk, Lâm Viên…) và <b>đồng bằng</b> lớn: sông Hồng, sông Cửu Long."]},
+
+{id:"trung-quoc",s:"su",ic:"🏯",t:"Trung Quốc cổ đại",ref:"Lịch sử · Bài 9",
+ key:["Nền văn minh gắn với hai dòng sông: <b>Hoàng Hà</b> và <b>Trường Giang</b>.","<b>Tần Thủy Hoàng</b> thống nhất lãnh thổ Trung Quốc năm <b>221 TCN</b>.","<b>Khổng Tử</b> đặt nền móng cho <b>Nho giáo</b>.","Thành tựu: chữ viết (chữ giáp cốt), văn học, sử học, khoa học kĩ thuật (<b>giấy, kĩ thuật in, la bàn, thuốc súng</b>), kiến trúc (<b>Vạn Lí Trường Thành</b>…).","<b>Vạn Lí Trường Thành</b> được UNESCO công nhận là di sản văn hóa thế giới."],
+ mc:[
+ {q:"Hai dòng sông nào gắn liền với nền văn minh Trung Quốc cổ đại?",o:["Sông Nin và sông Ti-grơ","Hoàng Hà và Trường Giang","Sông Ấn và sông Hằng","Sông Mê Kông và sông Hồng"],a:1,e:"Hoàng Hà và Trường Giang."},
+ {q:"Tần Thủy Hoàng thống nhất lãnh thổ Trung Quốc vào thời gian nào?",o:["221 TCN","206 TCN","179 TCN","111 TCN"],a:0,e:"Năm 221 TCN, nhà Tần được thành lập."},
+ {q:"Ai là người đặt nền móng cho sự hình thành Nho giáo?",o:["Lão Tử","Khổng Tử","Tần Thủy Hoàng","Tư Mã Thiên"],a:1,e:"Khổng Tử."},
+ {q:"Công trình kiến trúc nào dưới đây của nhân dân Trung Quốc đã được UNESCO công nhận là di sản văn hóa thế giới?",o:["Đền Pác-tê-nông","Đấu trường Cô-li-dê","Vạn Lí Trường Thành","Đền Ăng-co Vát"],a:2,e:"Vạn Lí Trường Thành."}],
+ tf:[{q:"Một số thành tựu nổi bật của văn minh Trung Quốc (Bài 9, mục 3)",it:[["Chữ viết đầu tiên của người Trung Quốc cổ đại là chữ giáp cốt (khắc trên mai rùa, xương thú).",1,"Đúng."],["Bốn phát minh nổi tiếng gồm: giấy, kĩ thuật in, la bàn, thuốc súng.",1,"Đúng."],["Nho giáo do Tần Thủy Hoàng đặt nền móng.",0,"Sai: do Khổng Tử."],["Vạn Lí Trường Thành chỉ được xây trong một lần duy nhất, hoàn thành ngay thời nhà Tần.",0,"Sai: được xây dựng, tu bổ qua nhiều triều đại."]]}],
+ sa:[{q:"Tần Thủy Hoàng thống nhất Trung Quốc năm bao nhiêu TCN? (ghi số)",a:["221"],e:"Năm 221 TCN."}],
+ es:[{q:"Câu 3. Trong các thành tựu của văn minh Trung Quốc cổ đại em ấn tượng với thành tựu nào nhất? Vì sao?",dc:0,a:"Ví dụ: <ul><li>Em ấn tượng nhất với <b>Vạn Lí Trường Thành</b>, vì công trình dài hàng nghìn km, xây bằng sức người từ rất lâu, thể hiện trí tuệ và sức lao động của nhân dân; nay là di sản thế giới.</li><li>Hoặc <b>kĩ thuật in/giấy</b>: giúp lưu giữ và truyền bá tri thức, ảnh hưởng đến cả thế giới.</li></ul>Cấu trúc: <i>chọn 1 thành tựu → nêu đặc điểm → nêu giá trị/ý nghĩa</i>."}],
+ ext:["<b>Tứ đại phát minh</b>: giấy, in, la bàn, thuốc súng. Giấy và in giúp sách vở phổ biến, la bàn giúp đi biển.","<b>Đội quân đất nung</b> ở lăng Tần Thủy Hoàng có hàng nghìn tượng binh mã, mỗi tượng có nét mặt khác nhau.","Tần Thủy Hoàng thống nhất cả chữ viết, tiền tệ, đo lường, giúp đất nước dễ cai trị."]},
+
+{id:"hy-lap",s:"su",ic:"🏛️",t:"Hy Lạp cổ đại",ref:"Lịch sử · Bài 10",
+ key:["<b>Nhà nước thành bang</b>: quốc gia nhỏ, độc lập, hình thành khoảng thế kỉ <b>VIII – VI TCN</b>.","Mỗi thành bang lấy một <b>thành thị làm trung tâm</b>, xung quanh là vùng đất trồng trọt.","Mỗi thành bang có <b>chính quyền, luật pháp, quân đội, kinh tế và tiền tệ riêng</b>.","A-ten: <b>Đại hội nhân dân</b> thảo luận và biểu quyết những vấn đề hệ trọng của đất nước.","Thành tựu: toán học (<b>Định lí Pi-ta-go</b> vẫn được dạy hiện nay), triết học, kịch, thể thao (Ô-lim-pích), kiến trúc."],
+ mc:[
+ {q:"Cơ quan nào ở thành bang A-ten có quyền thảo luận và biểu quyết những vấn đề hệ trọng của đất nước?",o:["Hội đồng trưởng lão","Đại hội nhân dân","Viện nguyên lão","Hoàng đế"],a:1,e:"Ở A-ten, Đại hội nhân dân là cơ quan có quyền cao nhất."},
+ {q:"Định luật khoa học nào của cư dân Hi Lạp cổ đại vẫn được giảng dạy trong chương trình giáo dục hiện nay?",o:["Định luật Ôm","Định lí Pi-ta-go","Định luật vạn vật hấp dẫn","Định luật bảo toàn năng lượng"],a:1,e:"Định lí Pi-ta-go (về tam giác vuông)."}],
+ sa:[{q:"Nhà nước thành bang Hy Lạp hình thành từ thế kỉ VIII đến thế kỉ mấy TCN? (số La Mã)",a:["vi"],e:"Thế kỉ VIII – VI TCN."}],
+ es:[{q:"Câu 1. Những nét chính về tổ chức nhà nước thành bang ở Hy Lạp?",dc:1,a:"<ul><li>Nhà nước thành bang là những quốc gia nhỏ độc lập, hình thành từ khoảng thế kỉ VIII – VI TCN.</li><li>Mỗi thành bang lấy một thành thị làm trung tâm, xung quanh là vùng đất trồng trọt.</li><li>Mỗi thành bang đều có bộ máy chính quyền, luật pháp, quân đội, hệ thống kinh tế và tiền tệ riêng.</li></ul>"}],
+ ext:["Thế vận hội <b>Ô-lim-pích</b> cổ đại bắt đầu ở Ô-lim-pi-a (Hy Lạp) từ năm 776 TCN.","A-ten nổi tiếng với <b>dân chủ</b>, còn Xpác-ta nổi tiếng với <b>quân sự</b>: hai thành bang rất khác nhau.","Từ \"toán học\", \"triết học\", \"kịch\" ở nhiều ngôn ngữ đều có gốc từ tiếng Hy Lạp."]},
+
+{id:"la-ma",s:"su",ic:"🏟️",t:"La Mã cổ đại",ref:"Lịch sử · Bài 10 mục 3",
+ key:["Khởi phát từ <b>bán đảo I-ta-li-a</b>, quanh thành Rô-ma.","Điều kiện tự nhiên thuận lợi trồng <b>nho, ô liu</b> (khí hậu Địa Trung Hải).","La Mã mở rộng lãnh thổ bằng chiến tranh, trở thành <b>đế chế</b> rộng lớn quanh Địa Trung Hải; <b>hoàng đế</b> nắm quyền lực tối cao.","Thành tựu: <b>lịch</b> (dương lịch), chữ La-tinh, chữ số La Mã, luật pháp, kiến trúc (đấu trường Cô-li-dê), đường sá, cầu dẫn nước."],
+ mc:[
+ {q:"Điều kiện tự nhiên của La Mã cổ đại thuận lợi cho việc canh tác loại cây trồng nào dưới đây?",o:["Lúa nước, chè","Nho, ô liu","Cao su, cà phê","Bông, đay"],a:1,e:"Khí hậu Địa Trung Hải hợp với nho, ô liu."},
+ {q:"Nơi khởi phát của nền văn minh La Mã cổ đại là",o:["Bán đảo Ban-căng","Bán đảo I-ta-li-a","Bán đảo Tiểu Á","Bán đảo I-bê-ri-a"],a:1,e:"Bán đảo I-ta-li-a."}],
+ tf:[{q:"Nhà nước đế chế La Mã cổ đại (Bài 10, mục 3)",it:[["Đế chế La Mã do hoàng đế đứng đầu, nắm quyền lực tối cao.",1,"Đúng."],["Nhờ chiến tranh xâm lược, La Mã chiếm nhiều vùng đất quanh Địa Trung Hải.",1,"Đúng."],["Lãnh thổ đế chế La Mã chỉ nằm trong bán đảo I-ta-li-a.",0,"Sai: đế chế mở rộng ra nhiều vùng quanh Địa Trung Hải."],["Ở đế chế La Mã, quyền lực cao nhất thuộc về Đại hội nhân dân.",0,"Sai: quyền lực thuộc về hoàng đế (Đại hội nhân dân là của A-ten)."]]}],
+ es:[{q:"Câu 4. Theo em, thành tựu văn hóa nào của Hy Lạp, La Mã cổ đại được bảo tồn đến ngày nay?",dc:0,a:"Gợi ý các thành tựu còn dùng đến nay:<ul><li><b>Hy Lạp:</b> định lí Pi-ta-go; Thế vận hội Ô-lim-pích; kịch, triết học; đền Pác-tê-nông.</li><li><b>La Mã:</b> dương lịch; chữ La-tinh (cơ sở của chữ cái nhiều nước, có tiếng Việt); chữ số La Mã; đấu trường Cô-li-dê; luật pháp.</li></ul>Nên nêu <i>ít nhất 2–3 thành tựu</i> và nói rõ hiện nay còn dùng ở đâu."}],
+ ext:["<b>Chữ số La Mã</b> (I, V, X, L, C, D, M) vẫn dùng trên mặt đồng hồ, đánh số thế kỉ, số chương sách.","<b>Đấu trường Cô-li-dê</b> ở Rô-ma chứa được hàng chục nghìn khán giả.","Người La Mã làm <b>đường và cầu dẫn nước</b> rất bền, một số đoạn vẫn còn đến ngày nay. Câu nói \"mọi con đường đều dẫn đến Rô-ma\" bắt nguồn từ đó."]},
+
+{id:"dong-nam-a",s:"su",ic:"🧭",t:"Đông Nam Á & Óc Eo",ref:"Lịch sử · Bài 11 · Địa lí",
+ key:["Vị trí: phía <b>đông nam châu Á</b>, là cầu nối giữa <b>Ấn Độ Dương và Thái Bình Dương</b>, giữa lục địa Á – Âu và lục địa Ô-xtrây-li-a.","Gồm <b>2 khu vực</b>: Đông Nam Á <b>lục địa</b> và Đông Nam Á <b>hải đảo</b>.","Nằm <b>án ngữ</b> trên con đường hàng hải nối Ấn Độ Dương và Thái Bình Dương, nên giao thương hàng hải sớm phát triển.","<b>Óc Eo</b>: một trong những hải cảng sầm uất ở Đông Nam Á những thế kỉ đầu Công nguyên."],
+ mc:[
+ {q:"Một trong những hải cảng sầm uất ở Đông Nam Á những thế kỉ đầu Công nguyên là",o:["Hội An","Pi-rê","Óc Eo","Ma-lắc-ca"],a:2,e:"Óc Eo (thuộc vương quốc Phù Nam)."},
+ {q:"Khu vực Đông Nam Á nằm án ngữ trên con đường hàng hải nối liền giữa",o:["Đại Tây Dương và Địa Trung Hải","Ấn Độ Dương và Thái Bình Dương","Bắc Băng Dương và Đại Tây Dương","Biển Đỏ và Địa Trung Hải"],a:1,e:"Ấn Độ Dương và Thái Bình Dương."}],
+ sa:[{q:"Đông Nam Á gồm mấy khu vực riêng biệt? (ghi số)",a:["2"],e:"Hai khu vực: lục địa và hải đảo."}],
+ es:[{q:"Câu 2. Trình bày vị trí địa lí của khu vực Đông Nam Á?",dc:1,a:"<ul><li>Nằm ở phía đông nam châu Á, là cầu nối giữa Ấn Độ Dương và Thái Bình Dương, giữa lục địa Á – Âu và lục địa Ô-xtrây-li-a.</li><li>Gồm 2 khu vực riêng biệt là Đông Nam Á lục địa và Đông Nam Á hải đảo.</li></ul>"}],
+ ext:["Đông Nam Á hiện có <b>11 quốc gia</b>; <b>ASEAN</b> thành lập năm 1967.","<b>Eo biển Ma-lắc-ca</b> là một trong những tuyến hàng hải bận rộn nhất thế giới.","Di chỉ <b>Óc Eo</b> ở An Giang (Việt Nam) từng được khai quật nhiều đồ trang sức, đồ gốm, cho thấy buôn bán với Ấn Độ, La Mã."]}
+];
+
+var total=0,done=0,okc=0,state={};
+function norm(s){return s.toString().trim().toLowerCase().replace(/\s+/g,"").replace(/,/g,".")}
+function bump(ok,key){ if(state[key])return false; state[key]=1; done++; if(ok)okc++; upd(); return true}
+function upd(){document.getElementById("pTxt").textContent=done+"/"+total+" câu";document.getElementById("pOk").textContent="✔ "+okc;document.getElementById("pFill").style.width=(total?done*100/total:0)+"%"}
+function el(h){var d=document.createElement("div");d.innerHTML=h.trim();return d.firstChild}
+
+var root=document.getElementById("topics"),chips=document.getElementById("chips");
+function build(){
+  root.innerHTML="";chips.innerHTML="";total=0;done=0;okc=0;state={};
+  var all=el('<a class="chip on" href="#" data-f="all">Tất cả</a>');
+  var cd=el('<a class="chip dia" href="#" data-f="dia">🌍 Địa lí</a>'),cs=el('<a class="chip su" href="#" data-f="su">📜 Lịch sử</a>');
+  [all,cd,cs].forEach(function(c){chips.appendChild(c);c.onclick=function(e){e.preventDefault();[all,cd,cs].forEach(function(x){x.classList.remove("on")});c.classList.add("on");document.querySelectorAll(".topic").forEach(function(t){t.classList.toggle("hide",c.dataset.f!=="all"&&t.dataset.s!==c.dataset.f)})}});
+  T.forEach(function(t){
+    var a=el('<a class="chip '+t.s+'" href="#'+t.id+'">'+t.ic+" "+t.t+"</a>");chips.appendChild(a);
+    var sec=el('<section class="topic '+t.s+'" id="'+t.id+'" data-s="'+t.s+'"><h2><span>'+t.ic+"</span>"+t.t+"<small>"+t.ref+"</small></h2></section>");
+    sec.appendChild(el('<div class="sec"><h3>📝 Trọng tâm cần nhớ</h3><ul class="key">'+t.key.map(function(k){return"<li>"+k+"</li>"}).join("")+"</ul></div>"));
+    var n=0;
+    if(t.mc){var s1=el('<div class="sec"><h3>✅ Trắc nghiệm</h3></div>');
+      t.mc.forEach(function(m,i){total++;var key=t.id+"m"+i;
+        var q=el('<div class="q"><p class="qt"><i>Câu '+(i+1)+'.</i> '+m.q+'</p><div class="opts"></div><div class="fb"></div></div>');
+        var box=q.querySelector(".opts"),fb=q.querySelector(".fb");
+        m.o.forEach(function(o,j){var b=el('<button class="opt"></button>');b.textContent=String.fromCharCode(65+j)+". "+o;
+          b.onclick=function(){var ok=j===m.a;bump(ok,key);box.querySelectorAll("button").forEach(function(x,k){x.disabled=true;if(k===m.a)x.classList.add("ok")});if(!ok)b.classList.add("bad");fb.className="fb show "+(ok?"ok":"bad");fb.textContent=(ok?"✔ Chính xác! ":"✘ Chưa đúng. ")+m.e};box.appendChild(b)});
+        s1.appendChild(q)});sec.appendChild(s1)}
+    if(t.tf){var s2=el('<div class="sec"><h3>⚖️ Đúng – Sai</h3></div>');
+      t.tf.forEach(function(g,gi){s2.appendChild(el('<p class="qt">'+g.q+". Mỗi ý chọn Đúng hoặc Sai:</p>"));
+        g.it.forEach(function(it,k){total++;var key=t.id+"t"+gi+"_"+k;
+          var r=el('<div class="tf"><span><b>'+String.fromCharCode(97+k)+")</b> "+it[0]+'</span><span class="btns"><button data-v="1">Đúng</button><button data-v="0">Sai</button></span><div class="fb"></div></div>');
+          r.querySelectorAll("button").forEach(function(b){b.onclick=function(){var v=+b.dataset.v,ok=v===it[1];bump(ok,key);r.querySelectorAll("button").forEach(function(x){x.disabled=true;if(+x.dataset.v===it[1])x.classList.add("ok")});if(!ok)b.classList.add("bad");var f=r.querySelector(".fb");f.className="fb show "+(ok?"ok":"bad");f.textContent=(ok?"✔ ":"✘ ")+it[2]}});
+          s2.appendChild(r)})});sec.appendChild(s2)}
+    if(t.sa){var s3=el('<div class="sec"><h3>✏️ Trả lời ngắn <small style="font-weight:600;color:#5B5570">(chỉ ghi đáp án, không quá 4 kí tự)</small></h3></div>');
+      t.sa.forEach(function(s,i){total++;var key=t.id+"s"+i;
+        var q=el('<div class="q"><p class="qt"><i>Câu '+(i+1)+'.</i> '+s.q+'</p><div class="sa"><input maxlength="6" aria-label="Đáp án"><button>Kiểm tra</button></div><div class="fb"></div></div>');
+        var inp=q.querySelector("input"),btn=q.querySelector("button"),fb=q.querySelector(".fb");
+        function chk(){if(state[key]||!inp.value.trim())return;var ok=s.a.indexOf(norm(inp.value))>-1;bump(ok,key);inp.disabled=btn.disabled=true;fb.className="fb show "+(ok?"ok":"bad");fb.textContent=(ok?"✔ Đúng! ":"✘ Chưa đúng. Đáp án: "+s.a[0].toUpperCase()+". ")+s.e}
+        btn.onclick=chk;inp.onkeydown=function(e){if(e.key==="Enter")chk()};s3.appendChild(q)});sec.appendChild(s3)}
+    if(t.es){var s4=el('<div class="sec"><h3>📖 Tự luận</h3></div>');
+      t.es.forEach(function(e){s4.appendChild(el('<details class="essay"><summary>'+e.q+'</summary><div class="ans"><span class="lab '+(e.dc?"dc":"gy")+'">'+(e.dc?"Đáp án theo đề cương":"Gợi ý trả lời (đề cương chưa có đáp án)")+"</span>"+e.a+"</div></details>"))});sec.appendChild(s4)}
+    var ex=el('<div class="sec"><details class="ext"><summary>🚀 Mở rộng: '+t.t+"</summary><ul>"+t.ext.map(function(x){return"<li>"+x+"</li>"}).join("")+"</ul></details></div>");sec.appendChild(ex);
+    root.appendChild(sec)});
+  upd()}
+document.getElementById("reset").onclick=function(){build();window.scrollTo({top:0,behavior:"smooth"})};
+build();
+</script>
+</body>
+</html>
